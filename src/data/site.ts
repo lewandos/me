@@ -104,17 +104,17 @@ export const site = {
   ],
   companies: ['Dresen', 'reuter.de', 'FLOWFACT', 'SMS digital', 'LGT Capital Partners'],
   companyLogos: [
-    { name: 'Dresen', src: '/images/logos/dresen.png', key: 'dresen', width: 362, height: 47 },
-    { name: 'reuter.de', src: '/images/logos/reuter.png', key: 'reuter', width: 1200, height: 372 },
-    { name: 'FLOWFACT', src: '/images/logos/flowfact.png', key: 'flowfact', width: 800, height: 126 },
-    { name: 'SMS digital', src: '/images/logos/sms.png', key: 'sms', width: 1499, height: 275 },
-    { name: 'LGT Capital Partners', src: '/images/logos/lgt.png', key: 'lgt', width: 1200, height: 84 },
+    { name: 'Dresen', src: '/images/logos/dresen.png', key: 'dresen', country: 'DE', countryName: 'Germany', width: 362, height: 47 },
+    { name: 'reuter.de', src: '/images/logos/reuter.png', key: 'reuter', country: 'DE', countryName: 'Germany', width: 1200, height: 372 },
+    { name: 'FLOWFACT', src: '/images/logos/flowfact.png', key: 'flowfact', country: 'DE', countryName: 'Germany', width: 800, height: 126 },
+    { name: 'SMS digital', src: '/images/logos/sms.png', key: 'sms', country: 'DE', countryName: 'Germany', width: 1499, height: 275 },
+    { name: 'LGT Capital Partners', src: '/images/logos/lgt.png', key: 'lgt', country: 'CH', countryName: 'Switzerland', width: 1200, height: 84 },
   ],
   credentialLogos: [
-    { name: 'TÜV Rheinland', src: '/images/logos/tuv.png', key: 'tuv', width: 600, height: 200 },
-    { name: 'LCCI Business English', src: '/images/logos/lcci.png', key: 'lcci', width: 473, height: 473 },
-    { name: 'Puppet', src: '/images/logos/puppet.svg', key: 'puppet', width: 1000, height: 433 },
-    { name: 'Cloud Native Conference', src: '/images/logos/cloud-native-conference.webp', key: 'cn', width: 1020, height: 419 },
+    { name: 'TÜV Rheinland', src: '/images/logos/tuv.png', key: 'tuv', country: 'DE', countryName: 'Germany', width: 600, height: 200 },
+    { name: 'LCCI Business English', src: '/images/logos/lcci.png', key: 'lcci', country: 'GB', countryName: 'United Kingdom', width: 473, height: 473 },
+    { name: 'Puppet', src: '/images/logos/puppet.svg', key: 'puppet', country: 'US', countryName: 'United States', width: 1000, height: 433 },
+    { name: 'Cloud Native Conference', src: '/images/logos/cloud-native-conference.webp', key: 'cn', country: 'DE', countryName: 'Germany', width: 1020, height: 419 },
   ],
   experience: [
     {
@@ -128,6 +128,8 @@ export const site = {
       detail:
         'Built the company’s first private cloud for 20+ car dealerships and its head office.',
       logoKey: 'dresen',
+      country: 'DE',
+      countryName: 'Germany',
       stack: ['Private cloud', 'Document sharing'],
       highlights: [
         'Built the first private cloud for 20+ car dealerships and the head office.',
@@ -145,6 +147,8 @@ export const site = {
       detail:
         'Windows and Linux systems, in-house IT and web servers. Responsible for monitoring the server estate.',
       logoKey: 'reuter',
+      country: 'DE',
+      countryName: 'Germany',
       stack: ['Windows', 'Linux', 'Monitoring'],
       highlights: [
         'Ran the in-house IT and web server estate.',
@@ -162,6 +166,8 @@ export const site = {
       detail:
         'Ran and maintained the AWS infrastructure behind FLOWFACT’s SaaS platform, plus Linux and Microsoft SQL Server administration.',
       logoKey: 'flowfact',
+      country: 'DE',
+      countryName: 'Germany',
       stack: ['AWS', 'CloudFormation', 'IAM', 'Linux', 'MSSQL'],
       highlights: [
         'Built a multi-account AWS landing zone: 10 accounts, one baseline, under three months.',
@@ -180,6 +186,8 @@ export const site = {
       detail:
         'Hybrid cloud architecture, security architecture (TÜV certified), and DevOps automation across CI/CD and continuous testing.',
       logoKey: 'sms',
+      country: 'DE',
+      countryName: 'Germany',
       stack: ['AWS', 'Azure', 'Transit Gateway', 'Terraform', 'CI/CD'],
       highlights: [
         'Designed and tested the hybrid path between AWS, Azure, and the estate; security approved, not assumed.',
@@ -198,6 +206,8 @@ export const site = {
       detail:
         'Azure platform architecture and management for a regulated financial environment. Security, automation, and infrastructure as code.',
       logoKey: 'lgt',
+      country: 'CH',
+      countryName: 'Switzerland',
       stack: ['Azure', 'Infrastructure as code', 'CI/CD', 'Security'],
       highlights: [
         'Azure platform architecture for a regulated financial environment.',
@@ -210,17 +220,23 @@ export const site = {
     {
       title: 'IT-Security Officer (TÜV)',
       detail: 'Certified by TÜV Rheinland on 9 May 2019.',
+      country: 'DE',
+      countryName: 'Germany',
     },
     {
       title: 'LCCI Business English',
       detail: 'Business English examination, passed with distinction.',
+      country: 'GB',
+      countryName: 'United Kingdom',
     },
-    { title: 'Puppet certified', detail: 'Infrastructure as code with Puppet.' },
+    { title: 'Puppet certified', detail: 'Infrastructure as code with Puppet.', country: 'US', countryName: 'United States' },
   ],
   award: {
     title: 'Cloud Native Rockstar',
     detail:
       'Awarded at the Cloud Native Conference for the way we used cloud to save up to 75% in different cost fields.',
+    country: 'DE',
+    countryName: 'Germany',
   },
   talks: [
     {

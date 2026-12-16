@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Flag from '../components/Flag.astro';
 import Invitation from '../components/Invitation.astro';
 import { site } from '../data/site';
 import { vision } from '../data/vision';
@@ -100,6 +101,7 @@ import { wombat } from '../data/wombat';
                   />
                 )}
                 <p class="xp__company">
+                  <Flag code={role.country} name={role.countryName} />
                   <a href={role.companyUrl} target="_blank" rel="noopener">{role.company}</a>
                 </p>
               </div>
@@ -134,7 +136,7 @@ import { wombat } from '../data/wombat';
               height={logo.height}
               loading="eager"
             />
-            <figcaption>{logo.name}</figcaption>
+            <figcaption><Flag code={logo.country} name={logo.countryName} /> {logo.name}</figcaption>
           </figure>
         ))}
       </div>
@@ -152,12 +154,12 @@ import { wombat } from '../data/wombat';
           <ul class="cv-list">
             {site.certifications.map((certification) => (
               <li>
-                <strong>{certification.title}</strong>
+                <strong><Flag code={certification.country} name={certification.countryName} /> {certification.title}</strong>
                 <span>{certification.detail}</span>
               </li>
             ))}
             <li>
-              <strong>{site.award.title}</strong>
+              <strong><Flag code={site.award.country} name={site.award.countryName} /> {site.award.title}</strong>
               <span>{site.award.detail}</span>
             </li>
           </ul>
@@ -183,7 +185,7 @@ import { wombat } from '../data/wombat';
                 height={logo.height}
                 loading="eager"
               />
-              <figcaption>{logo.name}</figcaption>
+              <figcaption><Flag code={logo.country} name={logo.countryName} /> {logo.name}</figcaption>
             </figure>
           ))}
         </div>

@@ -1,0 +1,57 @@
+---
+interface Props {
+  code: string;
+  name: string;
+}
+
+const { code, name } = Astro.props;
+---
+
+<span class="flag" role="img" aria-label={`${name} flag`} title={name} data-country={code}>
+  {code === 'DE' ? (
+    <svg viewBox="0 0 24 16" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <rect width="24" height="5.34" fill="#000000" />
+      <rect y="5.34" width="24" height="5.33" fill="#DD0000" />
+      <rect y="10.67" width="24" height="5.33" fill="#FFCE00" />
+    </svg>
+  ) : code === 'CH' ? (
+    <svg viewBox="0 0 24 16" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <rect width="24" height="16" fill="#D52B1E" />
+      <rect x="10" y="3" width="4" height="10" fill="#FFFFFF" />
+      <rect x="7" y="6" width="10" height="4" fill="#FFFFFF" />
+    </svg>
+  ) : code === 'GB' ? (
+    <svg viewBox="0 0 24 16" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <rect width="24" height="16" fill="#012169" />
+      <path d="M0 0L24 16M24 0L0 16" stroke="#FFFFFF" stroke-width="3.2" />
+      <path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.6" />
+      <path d="M12 0V16M0 8H24" stroke="#FFFFFF" stroke-width="5" />
+      <path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="3" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 24 16" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <rect width="24" height="16" fill="#FFFFFF" />
+      <g fill="#B22234">
+        <rect width="24" height="1.23" />
+        <rect y="2.46" width="24" height="1.23" />
+        <rect y="4.92" width="24" height="1.23" />
+        <rect y="7.38" width="24" height="1.23" />
+        <rect y="9.84" width="24" height="1.23" />
+        <rect y="12.3" width="24" height="1.23" />
+        <rect y="14.76" width="24" height="1.23" />
+      </g>
+      <rect width="10" height="8.61" fill="#3C3B6E" />
+      <g fill="#FFFFFF">
+        <circle cx="2" cy="1.8" r="0.45" />
+        <circle cx="5" cy="1.8" r="0.45" />
+        <circle cx="8" cy="1.8" r="0.45" />
+        <circle cx="2" cy="4.3" r="0.45" />
+        <circle cx="5" cy="4.3" r="0.45" />
+        <circle cx="8" cy="4.3" r="0.45" />
+        <circle cx="2" cy="6.8" r="0.45" />
+        <circle cx="5" cy="6.8" r="0.45" />
+        <circle cx="8" cy="6.8" r="0.45" />
+      </g>
+    </svg>
+  )}
+</span>

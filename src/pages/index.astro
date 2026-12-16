@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Flag from '../components/Flag.astro';
 import { site } from '../data/site';
 import { work } from '../data/work';
 import { vision } from '../data/vision';
@@ -142,7 +143,7 @@ const heroStats = [
           const logo = site.companyLogos.find((item) => item.key === role.logoKey);
           return (
             <div class="career-step">
-              <span class="career-step__dates">{role.from}{role.to ? ` — ${role.to}` : ''}</span>
+              <span class="career-step__dates">{role.from}{role.to ? ` — ${role.to}` : ''} <Flag code={role.country} name={role.countryName} /></span>
               {logo && (
                 <img
                   class="career-step__logo"

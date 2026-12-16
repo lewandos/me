@@ -1958,6 +1958,10 @@ p {
 }
 
 .credential-logos figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   color: var(--muted);
   font-family: var(--mono);
   font-size: 10.5px;
@@ -2408,6 +2412,9 @@ p {
 }
 
 .career-step__dates {
+  display: flex;
+  align-items: center;
+  gap: 5px;
   grid-column: 1 / -1;
   color: var(--muted);
   font-family: var(--mono);
@@ -2532,10 +2539,36 @@ p {
 }
 
 .xp__company {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   margin: 0;
   color: var(--ink);
   font-size: 14px;
   font-weight: 600;
+}
+
+.flag {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(12, 21, 35, 0.18);
+  vertical-align: -1px;
+}
+
+.flag svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cv-list .flag {
+  display: inline-flex;
+  margin: 0 5px 0 0;
+  vertical-align: -1px;
 }
 
 .xp__company a {
@@ -2720,8 +2753,15 @@ p {
   }
 
   .xp__company {
+    gap: 4pt;
     margin-top: 2pt;
     font-size: 9pt;
+  }
+
+  .flag {
+    width: 10pt;
+    height: 7pt;
+    box-shadow: inset 0 0 0 0.5pt #999;
   }
 
   .xp__body h3 {
