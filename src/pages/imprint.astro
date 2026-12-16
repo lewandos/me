@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Imprint — Sascha Lewandowski" description="Site information and contact details.">
+  <section class="legal-page">
+    <div class="container">
+      <div class="legal">
+        <h1>Imprint</h1>
+
+        <h2>Publisher</h2>
+        <p>
+          {site.name}<br />
+          {site.address}<br />
+          Switzerland
+        </p>
+        <p>Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p>Responsible for the content: {site.name}.</p>
+
+        <h2>Liability</h2>
+        <p>
+          This is a personal site. The content is written with care, but no guarantee is given for its
+          accuracy, completeness, or timeliness. Links to external sites are provided for convenience; the
+          operators of those sites are responsible for their content.
+        </p>
+
+        <h2>Copyright</h2>
+        <p>
+          Text and code on this site are © {new Date().getFullYear()} {site.name}, unless stated otherwise.
+          Photographs and archival plates are credited on the <a href="/credits/">credits page</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

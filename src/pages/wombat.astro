@@ -1,0 +1,183 @@
+---
+import Base from '../layouts/Base.astro';
+import Invitation from '../components/Invitation.astro';
+import { wombat } from '../data/wombat';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'WOMBAT',
+  alternateName: 'WAF++',
+  url: wombat.url,
+  description: wombat.description,
+  founder: {
+    '@type': 'Person',
+    name: 'Sascha Lewandowski',
+    url: 'https://www.lewandos.me',
+  },
+  sameAs: [wombat.url, wombat.githubUrl, wombat.orgUrl],
+};
+---
+
+<Base
+  title="WOMBAT — a founder project — Sascha Lewandowski"
+  description="WOMBAT (formerly WAF++) is an open, cloud-agnostic framework for sovereign, secure, audit-ready cloud. Founded and maintained by Sascha Lewandowski."
+  headerOverlay
+  themeColor="#cfe3f7"
+  extraSchema={schema}
+>
+  <section class="project-hero">
+    <div class="container project-hero__grid">
+      <div>
+        <p class="label label--light">Founder project · Formerly WAF++</p>
+        <img class="project-hero__mark" src={wombat.images.mark} alt="" width="92" height="92" style="margin-top: 22px" />
+        <h1 class="project-hero__title">WOMBAT</h1>
+        <p class="project-hero__tagline">{wombat.tagline}</p>
+        <p class="project-hero__text">{wombat.description}</p>
+        <div class="project-hero__actions">
+          <a class="btn" href={wombat.url} rel="noopener">Visit wombat-gov.dev <span aria-hidden="true">→</span></a>
+          <a class="link-arrow" href="#role">My role <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="project-stats">
+          {wombat.stats.map((stat) => (
+            <div>
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="project-hero__media">
+        <img
+          src={wombat.images.dashboard}
+          alt="WOMBAT dashboard showing an overall score, failed controls, and pillar health"
+          width="1600"
+          height="986"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="container">
+      <div class="project-section__head">
+        <h2>Cloud reviews were never provable.</h2>
+        <p>{wombat.problem}</p>
+      </div>
+      <div class="problem-grid" style="margin-top: 40px">
+        <article class="problem">
+          <h3>Vendor lock-in</h3>
+          <p>Provider frameworks are valuable, but product-centric. The neutral layer between them was missing.</p>
+        </article>
+        <article class="problem">
+          <h3>Compliance theatre</h3>
+          <p>A checklist can pass while the architecture still fails. Evidence has to be verifiable, not presented.</p>
+        </article>
+        <article class="problem">
+          <h3>Slide-deck architecture</h3>
+          <p>Reviews depended on the story. Criteria, trade-offs, and proof should travel with the decision.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-section project-section--mist">
+    <div class="container">
+      <div class="project-section__head">
+        <h2>Eight pillars. One coherent system.</h2>
+        <p>Six proven Well-Architected pillars, plus the two that matter most for sovereign, AI-assisted cloud operations.</p>
+      </div>
+
+      <div class="pillar-list">
+        {wombat.pillars.map((pillar) => (
+          <article class:list={['pillar-item', { 'pillar-item--flag': pillar.highlight }]}>
+            <h3>{pillar.name}</h3>
+            <p>{pillar.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="container">
+      <div class="project-section__head">
+        <h2>From code to proof.</h2>
+        <p>Three steps. No cloud credentials.</p>
+      </div>
+
+      <div class="steps-list">
+        {wombat.steps.map((step) => (
+          <article class="step-item">
+            <span class="step-item__label">{step.label}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="project-section project-section--mist">
+    <div class="container">
+      <div class="project-section__head">
+        <h2>Real scans. Real evidence.</h2>
+        <p>
+          The product is WOMBATpass. Some screenshots still carry the WAF++ name from the project’s previous
+          chapter.
+        </p>
+      </div>
+
+      <div class="project-shots">
+        <figure class="project-shot project-shot--wide">
+          <img src={wombat.images.scanner} alt="WOMBAT secret scanner flagging hardcoded credentials in Terraform source" width="1400" height="864" loading="lazy" />
+          <figcaption>Security before deployment: secrets and misconfiguration flagged before commit.</figcaption>
+        </figure>
+        <figure class="project-shot">
+          <img src={wombat.images.evidence} alt="WOMBAT evidence locker showing a locked, hash-verified audit package with QR code" width="1400" height="864" loading="lazy" />
+          <figcaption>Audit-ready evidence: a hash-verified package auditors can check themselves.</figcaption>
+        </figure>
+        <figure class="project-shot">
+          <img src={wombat.images.regions} alt="WOMBAT deployed-regions map showing workloads across AWS, Azure, GCP, OVH, Hetzner and STACKIT" width="1400" height="864" loading="lazy" />
+          <figcaption>Sovereign by design: the same lens across hyperscalers and European providers.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-section" id="role">
+    <div class="container project-role">
+      <div>
+        <p class="label">My role</p>
+        <h2>Founder & maintainer.</h2>
+        <p>
+          I founded WOMBAT and maintain it with a small team. My work sits where cloud architecture, security,
+          and governance meet: the framework, the controls, the evidence model, and the legal-safe templates
+          that make it usable in regulated environments.
+        </p>
+        <p>
+          WOMBAT is built in the open with {wombat.maintainers.join(', ')}. The best part is not the tool. It
+          is the argument it makes possible: the architecture can be checked.
+        </p>
+        <div class="project-links">
+          <a class="link-arrow" href={wombat.profileUrl} rel="noopener">My profile on WOMBAT <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link-arrow" href={wombat.githubUrl} rel="noopener">GitHub <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link-arrow" href={wombat.communityUrl} rel="noopener">Community <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="project-role__card">
+        <img src={wombat.images.mark} alt="" width="64" height="64" loading="lazy" />
+        <p>{wombat.quote}</p>
+        <span>WOMBAT · founder & maintainer</span>
+      </div>
+    </div>
+  </section>
+
+  <Invitation
+    title="Read the framework. Run the first scan."
+    copy="WOMBAT is open source, cloud-agnostic, and built for teams that have to prove the architecture, not just present it."
+    image={wombat.images.regions}
+  />
+</Base>

@@ -1,0 +1,267 @@
+---
+import Base from '../layouts/Base.astro';
+import Invitation from '../components/Invitation.astro';
+import { site } from '../data/site';
+import { vision } from '../data/vision';
+import { wombat } from '../data/wombat';
+---
+
+<Base
+  title="About — Sascha Lewandowski"
+  description="Cloud architect in Au ZH, Switzerland. Founder of an open-source cloud framework. Twelve years across Linux, AWS, Azure, hybrid cloud, and security. Full CV, credentials, talks, and projects."
+>
+  <section class="about-head">
+    <div class="container">
+      <div class="about-head__grid">
+        <div>
+          <p class="about-head__label">About</p>
+          <p class="cv-print-name">Sascha Lewandowski · sle-page@it-lew.de · 8804 Au ZH, Switzerland</p>
+          <h1 class="about-head__title">From plan to production.</h1>
+          <p class="about-head__copy">
+            I build the layer between ambitious plans and production: the landing zone, the guardrails, and
+            the automation that lets a team move without breaking the estate. I founded an open-source
+            framework for sovereign, secure, audit-ready cloud.
+          </p>
+          <div class="about-head__actions">
+            <button class="btn" id="print-cv" type="button">Print this CV</button>
+            <a class="link-arrow" href="/downloads/sascha-lewandowski-cv.pdf" download>Download PDF <span class="arrow" aria-hidden="true">↓</span></a>
+            <a class="link-arrow" href="/contact/">Start a conversation <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div>
+          <div class="about-head__portrait">
+            <img src="/images/portrait/sascha.webp" alt="Sascha Lewandowski" width="1000" height="563" />
+          </div>
+          <p class="about-head__credit">Photo: LGT Capital Partners</p>
+        </div>
+      </div>
+
+      <div class="person__stats" style="margin-top: 48px">
+        {vision.person.stats.map((stat) => (
+          <div>
+            <strong>{stat.value}</strong>
+            <span>{stat.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--mist">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Profile</h2>
+        <p>The short version, and the longer one.</p>
+      </div>
+      <div class="cv-main">
+        {vision.person.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <div class="founder-note" style="margin-top: 28px">
+          <img src={wombat.images.mark} alt="" width="84" height="84" loading="eager" />
+          <div>
+            <p class="label label--light">Founder · open source</p>
+            <h3>I founded an open framework for provable cloud.</h3>
+            <p>
+              WOMBAT is the practical expression of the argument on this site. 8 pillars, 100+ controls, and
+              an evidence model built for regulated environments.
+            </p>
+            <a class="link-arrow" href="/wombat/">Explore the project <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section experience-section">
+    <div class="container">
+      <div class="cv-section__head">
+        <div>
+          <p class="cv-section__label">Experience</p>
+          <h2>Twelve years, five companies.</h2>
+        </div>
+        <p class="cv-section__note">Infrastructure → public cloud → hybrid → regulated platform.</p>
+      </div>
+
+      <div class="experience-timeline">
+        {site.experience.map((role) => {
+          const logo = site.companyLogos.find((item) => item.key === role.logoKey);
+          return (
+            <article class="xp">
+              <div class="xp__side">
+                <p class="xp__dates">{role.from}{role.to ? ` — ${role.to}` : ''}</p>
+                {logo && (
+                  <img
+                    class="xp__logo"
+                    src={logo.src}
+                    alt={logo.name}
+                    data-logo={logo.key}
+                    width={logo.width}
+                    height={logo.height}
+                    loading="eager"
+                  />
+                )}
+                <p class="xp__company">
+                  <a href={role.companyUrl} target="_blank" rel="noopener">{role.company}</a>
+                </p>
+              </div>
+              <div class="xp__body">
+                <h3>{role.role}</h3>
+                <p class="xp__company-about">{role.companyDescription}</p>
+                <p class="xp__detail">{role.detail}</p>
+                <ul class="xp__highlights">
+                  {role.highlights.map((item) => <li>{item}</li>)}
+                </ul>
+                <div class="xp__stack">
+                  {role.stack.map((item) => <span class="tag">{item}</span>)}
+                </div>
+                {role.caseSlug && (
+                  <a class="xp__link" href={`/work/${role.caseSlug}/`}>Read the case file →</a>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <p class="cv-logos__label">Companies</p>
+      <div class="credential-logos company-logos" aria-label="Companies I have worked with">
+        {site.companyLogos.map((logo) => (
+          <figure>
+            <img
+              src={logo.src}
+              alt={logo.name}
+              data-logo={logo.key}
+              width={logo.width}
+              height={logo.height}
+              loading="eager"
+            />
+            <figcaption>{logo.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--mist">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Credentials</h2>
+        <p>Certifications, the award, and languages.</p>
+      </div>
+      <div class="cv-main">
+        <div class="cv-cols">
+          <ul class="cv-list">
+            {site.certifications.map((certification) => (
+              <li>
+                <strong>{certification.title}</strong>
+                <span>{certification.detail}</span>
+              </li>
+            ))}
+            <li>
+              <strong>{site.award.title}</strong>
+              <span>{site.award.detail}</span>
+            </li>
+          </ul>
+          <ul class="cv-list">
+            {site.languages.map((language) => (
+              <li>
+                <strong>{language.name}</strong>
+                <span>{language.level}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <p class="cv-logos__label">Certifications & affiliations</p>
+        <div class="credential-logos" aria-label="Certifications and affiliations">
+          {site.credentialLogos.map((logo) => (
+            <figure>
+              <img
+                src={logo.src}
+                alt={logo.name}
+                data-logo={logo.key}
+                width={logo.width}
+                height={logo.height}
+                loading="eager"
+              />
+              <figcaption>{logo.name}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Speaking & writing</h2>
+        <p>
+          Speaker at the Cloud Native Conference (three appearances) and two conferences in 2026. Also at
+          the Gartner Cloud, Infrastructure Strategy Conference, London, mid-June.
+        </p>
+      </div>
+      <div class="cv-cols">
+        <div>
+          <ul class="cv-list">
+            {site.talks.map((talk) => (
+              <li>
+                <strong>{talk.title}</strong>
+                <span>{talk.venue}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <ul class="cv-list">
+            {site.articles.map((article) => (
+              <li>
+                <strong><a class="link-underline" href={article.url}>{article.title}</a></strong>
+                <span>{article.outlet}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--mist">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Selected projects</h2>
+        <p>A short list of platforms and migrations.</p>
+      </div>
+      <ul class="cv-list">
+        {site.professionalProjects.map((project) => (
+          <li>
+            <strong>{project.title}</strong>
+            <span>{project.detail}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="cv-section">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Personal projects</h2>
+        <p>Things built outside the day job, mostly for other people.</p>
+      </div>
+      <ul class="cv-list">
+        {site.personalProjects.map((project) => (
+          <li>
+            <strong>{project.title}</strong>
+            <span>{project.detail}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Invitation />
+</Base>
+
+<script>
+  document.getElementById('print-cv')?.addEventListener('click', () => window.print());
+</script>

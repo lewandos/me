@@ -1,0 +1,89 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Invitation from '../../components/Invitation.astro';
+import { imageFor } from '../../data/postImages';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const related = allPosts
+  .filter((item) => item.id !== post.id)
+  .sort((a, b) => +b.data.date - +a.data.date)
+  .slice(0, 2);
+
+const dateFormat = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'long', year: 'numeric' });
+const words = (post.body ?? '').split(/\s+/).filter(Boolean).length;
+const minutes = Math.max(1, Math.round(words / 220));
+const lead = imageFor(post.id);
+const hasBodyImages = /<img|!\[/.test(post.body ?? '');
+---
+
+<Base
+  title={`${post.data.title} — Sascha Lewandowski`}
+  description={post.data.description}
+  type="article"
+  lang={post.data.lang}
+>
+  <article class="article-page">
+    <header class="article-page__head">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <a class="article-page__back" href="/writing/">← Field notes</a>
+        </nav>
+        <p class="article-page__meta">
+          <span>{post.data.topic}</span>
+          <time datetime={post.data.date.toISOString()}>{dateFormat.format(post.data.date)}</time>
+          <span>{minutes} min read</span>
+          {post.data.lang === 'de' && <span>German</span>}
+        </p>
+        <h1 class="article-page__title">{post.data.displayTitle ?? post.data.title}</h1>
+      </div>
+    </header>
+
+    {!hasBodyImages && (
+      <figure class="article-page__lead">
+        <img src={lead.src} alt={lead.alt} width="1600" height="900" />
+      </figure>
+    )}
+
+    <div class="article-page__body">
+      <div class="prose">
+        <Content />
+      </div>
+      <p class="article-page__end">
+        Thanks for reading. If this was useful, <a class="link-underline" href="/contact/">send a note</a> — or
+        go back to <a class="link-underline" href="/writing/">the field notes</a>.
+      </p>
+    </div>
+  </article>
+
+  <section class="related">
+    <div class="container">
+      <div class="related__head">
+        <h2>Keep reading.</h2>
+        <a class="link-arrow" href="/writing/">All field notes <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="notes-index">
+        {related.map((item) => (
+          <a class="note-row" href={`/writing/${item.id}/`}>
+            <span class="note-row__date">{dateFormat.format(item.data.date)}</span>
+            <span>
+              <span class="note-row__title">{item.data.title}</span>
+              <span class="note-row__text">{item.data.description}</span>
+            </span>
+            <span class="note-row__topic">{item.data.topic}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Invitation />
+</Base>

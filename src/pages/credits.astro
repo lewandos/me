@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Credits — Sascha Lewandowski" description="Sources and licences for the photographs and plates on this site.">
+  <section class="legal-page">
+    <div class="container">
+      <div class="legal">
+        <h1>The pictures, and where they come from.</h1>
+
+        <h2>Photographs and plates</h2>
+        <ul>
+          {site.credits.map((credit) => (
+            <li>
+              <a href={credit.url}>{credit.title}</a> — {credit.author}, {credit.licence}, via Wikimedia Commons.
+            </li>
+          ))}
+        </ul>
+
+        <h2>Portrait and personal photographs</h2>
+        <p>
+          Portrait of Sascha Lewandowski by a photographer of LGT Capital Partners, used with permission. The
+          photographs of Switzerland in the migration guide are from his own archive.
+        </p>
+
+        <h2>WOMBAT</h2>
+        <p>
+          The WOMBAT mark and product screenshots come from the WOMBAT project at
+          <a href="https://wombat-gov.dev">wombat-gov.dev</a>. Some product screenshots still carry the former
+          WAF++ name.
+        </p>
+
+        <h2>Company and certification logos</h2>
+        <p>
+          Company and certification logos are the property of their respective owners and are used here only to
+          identify work history and credentials.
+        </p>
+
+        <h2>Typeface</h2>
+        <p>Space Grotesk, Inter, and IBM Plex Mono are licensed under the SIL Open Font License and served from this site.</p>
+      </div>
+    </div>
+  </section>
+</Base>

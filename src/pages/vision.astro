@@ -1,0 +1,162 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { vision } from '../data/vision';
+---
+
+<Base
+  title="The Provable Cloud — the vision — Sascha Lewandowski"
+  description="The full argument for provable cloud: sovereignty, neutral criteria, verifiable evidence, and open governance."
+  headerOverlay
+  themeColor="#cfe3f7"
+>
+  <section class="page-head page-head--ink">
+    <div class="container">
+      <div class="page-head__label">
+        <span>Vision</span>
+        <span>The argument · 2026</span>
+      </div>
+      <h1 class="page-head__title">The Provable Cloud.</h1>
+      <p class="page-head__lead">
+        Cloud architecture should be checked, not believed. This is the full argument: why the current
+        review model fails, what replaces it, and what the principles change in practice.
+      </p>
+      <div class="page-head__actions">
+        <a class="link-arrow" href="#premise">Premise <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="link-arrow" href="#shift">Shift <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="link-arrow" href="#principles">Principles <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="link-arrow" href="/work/">Evidence <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="link-arrow" href="#person">The person <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="vision-read">
+    <section class="chapter" id="premise">
+      <div class="container">
+        <div class="chapter__head">
+          <span class="chapter__label">{vision.premise.label}</span>
+          <span class="chapter__note">{vision.premise.note}</span>
+        </div>
+        <h2 class="chapter__title">{vision.premise.title}</h2>
+        <p class="chapter__lead">{vision.premise.lead}</p>
+
+        <div class="problem-grid">
+          {vision.premise.problems.map((problem) => (
+            <article class="problem reveal">
+              <h3>{problem.title}</h3>
+              <p>{problem.text}</p>
+            </article>
+          ))}
+        </div>
+
+        <blockquote class="pullquote reveal">
+          “{vision.premise.quote}”
+          <cite>{vision.premise.quoteSource}</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="chapter chapter--cobalt" id="shift">
+      <div class="container">
+        <div class="chapter__head">
+          <span class="chapter__label">{vision.shift.label}</span>
+          <span class="chapter__note">{vision.shift.note}</span>
+        </div>
+        <h2 class="chapter__title">{vision.shift.title}</h2>
+        <p class="chapter__lead">{vision.shift.lead}</p>
+
+        <div class="shift__rows">
+          {vision.shift.rows.map((row) => (
+            <div class="shift-row reveal">
+              <p class="shift-row__move">
+                <span class="shift-row__from">{row.from}</span><br />
+                <span class="shift-row__to">{row.to}</span>
+              </p>
+              <p class="shift-row__text">{row.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="principles">
+      <div class="container">
+        <div class="chapter__head">
+          <span class="chapter__label">The principles</span>
+          <span class="chapter__note">The non-negotiables</span>
+        </div>
+        <h2 class="chapter__title">Four things I will not compromise on.</h2>
+
+        <div class="principles__grid" style="margin-top: 48px">
+          <aside class="principles__index">
+            <p>The argument in four moves.</p>
+            <nav>
+              {vision.principles.map((principle) => (
+                <a href={`#principle-${principle.id}`}>{principle.title}</a>
+              ))}
+            </nav>
+          </aside>
+
+          <div class="principles__list">
+            {vision.principles.map((principle) => (
+              <article class="principle reveal" id={`principle-${principle.id}`}>
+                <h2>{principle.title}</h2>
+                <p class="principle__lead">{principle.lead}</p>
+                <p class="principle__body">{principle.body}</p>
+                <p class="principle__change">{principle.change}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <p style="margin-top: 48px">
+          <a class="link-arrow" href="/work/">See the evidence <span class="arrow" aria-hidden="true">→</span></a>
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <section class="chapter chapter--ink" id="person">
+    <div class="container">
+      <div class="chapter__head">
+        <span class="chapter__label">{vision.person.label}</span>
+        <span class="chapter__note">{vision.person.note}</span>
+      </div>
+
+      <div class="person__grid" style="margin-top: 48px">
+        <figure class="person__portrait reveal">
+          <img src="/images/portrait/sascha.webp" alt="Sascha Lewandowski" width="1000" height="563" loading="lazy" />
+          <figcaption>Au ZH, Switzerland · Photo: LGT Capital Partners</figcaption>
+        </figure>
+
+        <div class="person__letter reveal" style="--d: 80ms">
+          <p class="person__lead">{vision.person.lead}</p>
+          {vision.person.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          <div class="person__links">
+            <a class="link-arrow" href="/about/">The CV <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="link-arrow" href="/contact/">Start a conversation <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="invitation" id="contact">
+    <div class="invitation__media" aria-hidden="true">
+      <img src="/images/place/au-from-felsenegg.webp" alt="" width="1800" height="1350" loading="lazy" />
+    </div>
+    <div class="invitation__tint" aria-hidden="true"></div>
+
+    <div class="invitation__inner">
+      <div class="reveal">
+        <h2 class="invitation__title">{vision.invitation.title}</h2>
+        <p class="invitation__copy">{vision.invitation.copy}</p>
+        <div class="invitation__actions">
+          <a class="btn" href="/contact/">Start a conversation <span aria-hidden="true">→</span></a>
+          <a class="link-arrow" href={`mailto:${site.email}`}>or email {site.email}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

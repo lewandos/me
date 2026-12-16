@@ -1,0 +1,358 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { work } from '../data/work';
+import { vision } from '../data/vision';
+
+const evidenceRows: { href: string; meta: string; title: string; text: string; result?: string }[] = [
+  ...work.map((study) => ({
+    href: `/work/${study.slug}/`,
+    meta: `${study.category} · ${study.year}`,
+    title: study.title,
+    text: study.summary,
+    result: study.result,
+  })),
+  {
+    href: '/writing/',
+    meta: 'Field notes · 2015—today',
+    title: 'Essays on cloud, security, and the move across a border',
+    text: 'Eight entries on the work, the constraints, and what the move to Switzerland taught me.',
+  },
+];
+
+
+const heroStats = [
+  { value: '12+', label: 'years in infrastructure' },
+  { value: '8+', label: 'years in public cloud' },
+  { value: '75%', label: 'cost savings' },
+  { value: '3×', label: 'Cloud Native speaker' },
+];
+---
+
+<Base headerOverlay themeColor="#cfe3f7" bodyClass="home">
+  <section class="cover">
+    <div class="cover__clouds" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <defs>
+          <filter id="cloud-blur-lg" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="24" />
+          </filter>
+          <filter id="cloud-blur-md" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="10" />
+          </filter>
+        </defs>
+        <g class="cloud-layer cloud-layer--back" filter="url(#cloud-blur-lg)" fill="#fff" opacity=".45">
+          <ellipse cx="90" cy="95" rx="190" ry="105" />
+          <ellipse cx="240" cy="55" rx="210" ry="115" />
+          <ellipse cx="400" cy="100" rx="180" ry="100" />
+          <ellipse cx="1110" cy="90" rx="190" ry="105" />
+          <ellipse cx="1270" cy="50" rx="220" ry="115" />
+          <ellipse cx="1410" cy="105" rx="170" ry="95" />
+        </g>
+        <g class="cloud-layer cloud-layer--front" filter="url(#cloud-blur-md)" fill="#fff" opacity=".78">
+          <ellipse cx="40" cy="80" rx="115" ry="65" />
+          <ellipse cx="145" cy="40" rx="145" ry="80" />
+          <ellipse cx="265" cy="65" rx="125" ry="70" />
+          <ellipse cx="375" cy="100" rx="95" ry="55" />
+          <ellipse cx="1095" cy="65" rx="125" ry="70" />
+          <ellipse cx="1220" cy="30" rx="155" ry="85" />
+          <ellipse cx="1345" cy="65" rx="125" ry="70" />
+          <ellipse cx="1425" cy="105" rx="95" ry="55" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="cover__grid">
+      <div class="cover__copy">
+        <p class="cover__kicker">{vision.kicker}</p>
+        <h1 class="cover__title">Make the cloud<br />provable<span class="cover__dot">.</span></h1>
+        <p class="cover__sub">{vision.subtitle}</p>
+        <dl class="cover__stats" aria-label="At a glance">
+          {heroStats.map((stat) => (
+            <div>
+              <dt>{stat.value}</dt>
+              <dd>{stat.label}</dd>
+            </div>
+          ))}
+        </dl>
+        <div class="cover__actions">
+          <a class="btn" href="#evidence">See the evidence <span aria-hidden="true">→</span></a>
+          <a class="btn btn--outline" href="/downloads/sascha-lewandowski-cv.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <div class="proof">
+        <div class="proof__top">
+          <div class="proof__person">
+            <img class="proof__portrait" src="/images/portrait/sascha.webp" alt="Sascha Lewandowski" width="1000" height="563" />
+            <div>
+              <p class="proof__name">Sascha Lewandowski</p>
+              <p class="proof__role">Cloud architect · founder</p>
+            </div>
+          </div>
+          <span class="proof__badge">method</span>
+        </div>
+
+        <div class="proof__list">
+          <div class="proof__item">
+            <span class="proof__num">01</span>
+            <div>
+              <p class="proof__label">Traceability</p>
+              <p class="proof__headline">Every decision reconstructable.</p>
+            </div>
+          </div>
+          <div class="proof__item">
+            <span class="proof__num">02</span>
+            <div>
+              <p class="proof__label">Criteria</p>
+              <p class="proof__headline">The same lens across providers.</p>
+            </div>
+          </div>
+          <div class="proof__item">
+            <span class="proof__num">03</span>
+            <div>
+              <p class="proof__label">Evidence</p>
+              <p class="proof__headline">Proof a reviewer can replay.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="proof__foot">
+          <span>architecture</span>
+          <span>security</span>
+          <span>automation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover__foot">
+      <span>Independent cloud architect · Au ZH</span>
+      <span>Scroll ↓</span>
+    </div>
+  </section>
+
+  <section class="career-strip" aria-label="Experience">
+    <div class="container career-strip__inner">
+      <div class="career-strip__head">
+        <p class="career-strip__label">Experience</p>
+        <a class="career-strip__link" href="/about/">Full CV →</a>
+      </div>
+      <div class="career-strip__steps">
+        {site.experience.map((role) => {
+          const logo = site.companyLogos.find((item) => item.key === role.logoKey);
+          return (
+            <div class="career-step">
+              <span class="career-step__dates">{role.from}{role.to ? ` — ${role.to}` : ''}</span>
+              {logo && (
+                <img
+                  class="career-step__logo"
+                  src={logo.src}
+                  alt={logo.name}
+                  data-logo={logo.key}
+                  width={logo.width}
+                  height={logo.height}
+                  loading="lazy"
+                />
+              )}
+              <span class="career-step__role">{role.role}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="premise">
+    <div class="container">
+      <div class="chapter__head">
+        <span class="chapter__label">{vision.premise.label}</span>
+        <span class="chapter__note">{vision.premise.note}</span>
+      </div>
+      <h2 class="chapter__title">{vision.premise.title}</h2>
+      <p class="chapter__lead">{vision.premise.lead}</p>
+
+      <div class="problem-grid">
+        {vision.premise.problems.map((problem) => (
+          <article class="problem reveal">
+            <h3>{problem.title}</h3>
+            <p>{problem.text}</p>
+            <p class="problem__fix">{problem.fix}</p>
+          </article>
+        ))}
+      </div>
+
+      <blockquote class="pullquote reveal">
+        “{vision.premise.quote}”
+        <cite>{vision.premise.quoteSource}</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="chapter chapter--cobalt" id="shift">
+    <div class="container">
+      <div class="chapter__head">
+        <span class="chapter__label">{vision.shift.label}</span>
+        <span class="chapter__note">{vision.shift.note}</span>
+      </div>
+      <h2 class="chapter__title">{vision.shift.title}</h2>
+      <p class="chapter__lead">{vision.shift.lead}</p>
+
+      <div class="shift__rows">
+        {vision.shift.rows.map((row) => (
+          <div class="shift-row reveal">
+            <p class="shift-row__move">
+              <span class="shift-row__from">{row.from}</span><br />
+              <span class="shift-row__to">{row.to}</span>
+            </p>
+            <p class="shift-row__text">{row.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="principles">
+    <div class="container">
+      <div class="chapter__head">
+        <span class="chapter__label">The principles</span>
+        <span class="chapter__note">The non-negotiables</span>
+      </div>
+      <h2 class="chapter__title">Four things I will not compromise on.</h2>
+
+      <div class="principles__grid" style="margin-top: 48px">
+        <aside class="principles__index">
+          <p>The argument in four moves.</p>
+          <nav>
+            {vision.principles.map((principle) => (
+              <a href={`#principle-${principle.id}`}>{principle.title}</a>
+            ))}
+          </nav>
+        </aside>
+
+        <div class="principles__list">
+          {vision.principles.map((principle) => (
+            <article class="principle reveal" id={`principle-${principle.id}`}>
+              <h2>{principle.title}</h2>
+              <p class="principle__lead">{principle.lead}</p>
+              <p class="principle__practice">{principle.practice}</p>
+              <p class="principle__change">{principle.change}</p>
+            </article>
+          ))}
+          <p style="margin-top: 28px">
+            <a class="link-arrow" href="/vision/">Read the full thesis <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter chapter--ink" id="evidence">
+    <div class="container">
+      <div class="chapter__head">
+        <span class="chapter__label">Evidence</span>
+        <span class="chapter__note">Proof, not portfolio</span>
+      </div>
+      <h2 class="chapter__title">The argument has to survive contact.</h2>
+      <p class="chapter__lead">
+        Three platform case studies and a body of field notes. The point is not the
+        list. It is whether the thinking holds when the platform is regulated, inherited, and expected to
+        keep running.
+      </p>
+
+      <div class="evidence__grid">
+        <div class="evidence__rows">
+          {evidenceRows.map((row) => (
+            <a class="evidence-row reveal" href={row.href}>
+              <span class="evidence-row__meta">{row.meta}</span>
+              <span class="evidence-row__title">{row.title}</span>
+              <span class="evidence-row__text">{row.text}</span>
+              {row.result && <span class="evidence-row__result">{row.result}</span>}
+            </a>
+          ))}
+        </div>
+
+        <aside class="evidence__aside reveal">
+          <div class="evidence-note">
+            <p class="evidence-note__label">Recognition</p>
+            <p class="evidence-note__quote">Cloud Native Rockstar award</p>
+            <p class="evidence-note__meta">Cloud Native Conference</p>
+            <ul class="evidence-note__list">
+              <li>For the hybrid platform · 75% cost savings</li>
+              <li>Speaker · Cloud Native Conference, 3×</li>
+              <li>Speaker · two conferences in 2026</li>
+              <li>Gartner Cloud, Infrastructure Strategy Conference · <span class="nowrap">London, mid-June</span></li>
+              <li>Founder · open-source cloud framework</li>
+              <li>Author · SMS group techblog</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="chapter" id="person">
+    <div class="container">
+      <div class="chapter__head">
+        <span class="chapter__label">{vision.person.label}</span>
+        <span class="chapter__note">{vision.person.note}</span>
+      </div>
+
+      <div class="person__grid" style="margin-top: 48px">
+        <figure class="person__portrait reveal">
+          <img src="/images/portrait/sascha.webp" alt="Sascha Lewandowski" width="1000" height="563" loading="lazy" />
+          <figcaption>Au ZH, Switzerland · Photo: LGT Capital Partners</figcaption>
+        </figure>
+
+        <div class="person__letter reveal" style="--d: 80ms">
+          <p class="person__lead">{vision.person.lead}</p>
+          {vision.person.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+
+          <div class="person__stats">
+            {heroStats.map((stat) => (
+              <div>
+                <strong>{stat.value}</strong>
+                <span>{stat.label}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="person__links">
+            <a class="link-arrow" href="/about/">The CV <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="link-arrow" href="/contact/">Start a conversation <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <figure class="place-band reveal">
+    <img
+      src="/images/place/au-from-felsenegg.webp"
+      alt="Lake Zurich and the Au peninsula seen from the Felsenegg ridge"
+      width="1800"
+      height="1350"
+      loading="lazy"
+    />
+    <figcaption>Lake Zurich / the station at Au ZH</figcaption>
+  </figure>
+
+  <section class="invitation" id="contact">
+    <div class="invitation__media" aria-hidden="true">
+      <img src="/images/place/au-lake.webp" alt="" width="1600" height="1200" loading="lazy" />
+    </div>
+    <div class="invitation__tint" aria-hidden="true"></div>
+
+    <div class="invitation__inner">
+      <div class="reveal">
+        <h2 class="invitation__title">{vision.invitation.title}</h2>
+        <p class="invitation__copy">{vision.invitation.copy}</p>
+        <div class="invitation__actions">
+          <a class="btn" href="/contact/">Start a conversation <span aria-hidden="true">→</span></a>
+          <a class="link-arrow" href={`mailto:${site.email}`}>or email {site.email}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</Base>

@@ -1,0 +1,34 @@
+---
+import { site } from '../data/site';
+import { vision } from '../data/vision';
+
+interface Props {
+  title?: string;
+  copy?: string;
+  image?: string;
+}
+
+const {
+  title = vision.invitation.title,
+  copy = vision.invitation.copy,
+  image = '/images/place/au-from-felsenegg.webp',
+} = Astro.props;
+---
+
+<section class="invitation" id="contact">
+  <div class="invitation__media" aria-hidden="true">
+    <img src={image} alt="" width="1800" height="1350" loading="lazy" />
+  </div>
+  <div class="invitation__tint" aria-hidden="true"></div>
+
+  <div class="invitation__inner">
+    <div class="reveal">
+      <h2 class="invitation__title">{title}</h2>
+      <p class="invitation__copy">{copy}</p>
+      <div class="invitation__actions">
+        <a class="btn" href="/contact/">Start a conversation <span aria-hidden="true">→</span></a>
+        <a class="link-arrow" href={`mailto:${site.email}`}>or email {site.email}</a>
+      </div>
+    </div>
+  </div>
+</section>

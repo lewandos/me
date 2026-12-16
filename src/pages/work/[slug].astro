@@ -1,0 +1,120 @@
+---
+import Base from '../../layouts/Base.astro';
+import Invitation from '../../components/Invitation.astro';
+import { work, getWork } from '../../data/work';
+
+export async function getStaticPaths() {
+  return work.map((study) => ({
+    params: { slug: study.slug },
+    props: { study },
+  }));
+}
+
+const { study } = Astro.props;
+const next = getWork(study.next) ?? work[0];
+---
+
+<Base
+  title={`${study.title} — a case study — Sascha Lewandowski`}
+  description={study.subtitle}
+  type="article"
+>
+  <article class="case-page">
+    <header class="case-hero">
+      <div class="container">
+        <div class="case-hero__meta">
+          <span>{study.category}</span>
+          <span>{study.year}</span>
+          <span>{study.role}</span>
+        </div>
+        <h1 class="case-hero__title">{study.title}</h1>
+        <p class="case-hero__sub">{study.subtitle}</p>
+      </div>
+      <div class="case-hero__media">
+        <img src={study.image} alt={study.imageAlt} width="1600" height="1200" />
+      </div>
+    </header>
+
+    <div class="case-body">
+      <div class="container case-body__grid">
+        <aside class="case-side">
+          <div class="case-side__block">
+            <p class="case-side__label">Role</p>
+            <p class="case-side__value">{study.role}</p>
+          </div>
+          <div class="case-side__block">
+            <p class="case-side__label">Year</p>
+            <p class="case-side__value">{study.year}</p>
+          </div>
+          <div class="case-side__block">
+            <p class="case-side__label">Result</p>
+            <p class="case-side__value">{study.result}</p>
+          </div>
+          <div class="case-side__block">
+            <p class="case-side__label">Stack</p>
+            <div class="evidence-entry__tags">
+              {study.stack.map((item) => <span class="tag">{item}</span>)}
+            </div>
+          </div>
+        </aside>
+
+        <div class="case-main">
+          <h2>The brief</h2>
+          <p>{study.brief}</p>
+
+          <figure class="case-figure">
+            <img src={study.bodyImage} alt={study.bodyImageAlt} width="1600" height="1200" loading="lazy" />
+            <figcaption>{study.bodyImageAlt}</figcaption>
+          </figure>
+
+          <h2>What I did</h2>
+          <ul>
+            {study.approach.map((item) => <li>{item}</li>)}
+          </ul>
+
+          <h2>The architecture</h2>
+          <div class="case-diagram" data-ui>
+            <p class="case-diagram__title">How the pieces fit together</p>
+            <div class="case-diagram__row">
+              {study.diagram.nodes.map((node) => (
+                <div class="case-diagram__node">
+                  <strong>{node.title}</strong>
+                  <span>{node.text}</span>
+                </div>
+              ))}
+            </div>
+            <p class="case-diagram__flow">{study.diagram.flow}</p>
+          </div>
+
+          <h2>Outcome</h2>
+          <ul>
+            {study.outcome.map((item) => <li>{item}</li>)}
+          </ul>
+
+          {study.quote && (
+            <div class="case-quote">
+              <blockquote>“{study.quote.text}”</blockquote>
+              <p class="case-quote__author">{study.quote.name}, {study.quote.role}</p>
+            </div>
+          )}
+
+          <p style="margin-top: 32px">
+            <a class="link-arrow" href="/contact/">Talk about a similar problem <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <section class="case-next">
+      <div class="container">
+        <a class="case-next__link" href={`/work/${next.slug}/`}>
+          <span class="case-next__label">Next case study</span>
+          <span class="case-next__title">{next.title}</span>
+          <span class="link-arrow">Read it <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
+  </article>
+
+  <Invitation />
+</Base>

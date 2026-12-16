@@ -1,0 +1,57 @@
+---
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+const socials = Object.fromEntries(site.socials.map((s) => [s.label, s.url]));
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="/" aria-label={`${site.name} — home`}>Sascha Lewandowski</a>
+        <p class="footer__tagline">
+          Cloud architecture, sovereignty, and evidence from Au ZH, Switzerland. An independent practice
+          for the next cloud operating model.
+        </p>
+      </div>
+
+      <div>
+        <p class="footer__label">Explore</p>
+        <div class="footer__links">
+          <a href="/vision/">Vision</a>
+          <a href="/writing/">Writing</a>
+          <a href="/work/">Evidence</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+        </div>
+      </div>
+
+      <div>
+        <p class="footer__label">Elsewhere</p>
+        <div class="footer__links">
+          <a href={socials.LinkedIn} rel="me">LinkedIn</a>
+          <a href={socials.GitHub} rel="me">GitHub</a>
+          <a href={socials.GitLab} rel="me">GitLab</a>
+          <a href={socials.Xing} rel="me">Xing</a>
+        </div>
+      </div>
+
+      <div>
+        <p class="footer__label">Contact</p>
+        <div class="footer__links">
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href="/contact/">Start a conversation</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© {year} {site.name}. {site.address}.</span>
+      <span>
+        The Provable Cloud · <a href="/imprint/">Imprint</a> ·
+        <a href="/privacy/">Privacy</a> · <a href="/credits/">Credits</a> · Built with Astro
+      </span>
+    </div>
+  </div>
+</footer>

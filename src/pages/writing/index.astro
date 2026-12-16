@@ -1,0 +1,99 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Invitation from '../../components/Invitation.astro';
+import { imageFor } from '../../data/postImages';
+
+const all = await getCollection('blog', ({ data }) => !data.draft);
+const posts = all.sort((a, b) => +b.data.date - +a.data.date);
+const featured = posts.find((post) => post.id === 'migration-to-switzerland') ?? posts[0];
+const rest = posts.filter((post) => post.id !== featured.id);
+
+const dateFormat = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short', year: 'numeric' });
+const topics = [
+  { slug: 'all', label: 'All notes' },
+  { slug: 'cloud', label: 'Cloud & infrastructure' },
+  { slug: 'career', label: 'Work & career' },
+  { slug: 'ai', label: 'AI & experiments' },
+];
+---
+
+<Base
+  title="Field notes — Sascha Lewandowski"
+  description="Essays on cloud architecture, security, work, and moving from Germany to Switzerland."
+>
+  <section class="page-head">
+    <div class="container">
+      <div class="page-head__label">
+        <span>Writing</span>
+        <span>Field notes · 2015—today</span>
+      </div>
+      <h1 class="page-head__title">Field notes.</h1>
+      <p class="page-head__lead">
+        The argument is tested in public: migrations, time, AI, and what moving across a border taught me
+        about systems. No schedule, no newsletter. Just the work, written down.
+      </p>
+    </div>
+  </section>
+
+  <section class="field-notes">
+    <div class="container">
+      <a class="featured-note reveal" href={`/writing/${featured.id}/`}>
+        <div class="featured-note__media">
+          <img src={imageFor(featured.id).src} alt={imageFor(featured.id).alt} width="1600" height="900" />
+        </div>
+        <div>
+          <p class="featured-note__meta">
+            <span>{featured.data.topic}</span>
+            <span>{dateFormat.format(featured.data.date)}</span>
+          </p>
+          <h2 class="featured-note__title">{featured.data.title}</h2>
+          <p class="featured-note__text">{featured.data.description}</p>
+          <span class="link-arrow">Read the entry <span class="arrow" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+
+      <div class="filters" role="group" aria-label="Filter writing by topic">
+        {topics.map((topic, index) => (
+          <button class="filter" type="button" data-filter={topic.slug} aria-pressed={index === 0 ? 'true' : 'false'}>
+            {topic.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="notes-index">
+        {rest.map((post) => (
+          <a class="note-row reveal" href={`/writing/${post.id}/`} data-topic={post.data.topicSlug}>
+            <span class="note-row__date">
+              <time datetime={post.data.date.toISOString()}>{dateFormat.format(post.data.date)}</time>
+            </span>
+            <span>
+              <span class="note-row__title">{post.data.title}</span>
+              <span class="note-row__text">{post.data.description}</span>
+            </span>
+            <span class="note-row__topic">
+              {post.data.topic}
+              {post.data.lang === 'de' && ' · German'}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Invitation />
+</Base>
+
+<script>
+  const filters = document.querySelectorAll('.filter');
+  const rows = document.querySelectorAll('.note-row');
+  filters.forEach((button) => {
+    button.addEventListener('click', () => {
+      const filter = button.getAttribute('data-filter');
+      filters.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      rows.forEach((row) => {
+        row.hidden = filter !== 'all' && row.getAttribute('data-topic') !== filter;
+      });
+    });
+  });
+</script>

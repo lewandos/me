@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Privacy — Sascha Lewandowski" description="What this site does and does not collect.">
+  <section class="legal-page">
+    <div class="container">
+      <div class="legal">
+        <h1>No cookies, no tracking.</h1>
+
+        <h2>What this site collects</h2>
+        <p>
+          This site sets no cookies and runs no analytics, advertising, or tracking scripts. There is no contact
+          form and no account. If you send an email, the message is handled by your mail provider and mine.
+        </p>
+
+        <h2>Fonts</h2>
+        <p>
+          The typeface is served from this site. No request is made to Google Fonts or any other font service.
+        </p>
+
+        <h2>Hosting</h2>
+        <p>
+          When the site is hosted, the hosting provider processes standard access logs (IP address, time,
+          requested file, user agent) to deliver and secure the site. Those logs are governed by the provider’s
+          privacy policy.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          Questions about this policy: <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,221 @@
+---
+import '../styles/journal.css';
+import '../styles/redesign.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: string;
+  noindex?: boolean;
+  headerOverlay?: boolean;
+  themeColor?: string;
+  lang?: string;
+  bodyClass?: string;
+  extraSchema?: Record<string, unknown>;
+}
+
+const {
+  title = site.title,
+  description = site.description,
+  image = '/og.jpg',
+  type = 'website',
+  noindex = false,
+  headerOverlay = false,
+  themeColor = '#f4f7fa',
+  lang = 'en',
+  bodyClass = '',
+  extraSchema,
+} = Astro.props;
+
+const siteOrigin = Astro.site ?? site.url;
+const canonical = new URL(Astro.url.pathname, siteOrigin).href;
+const imagePath = /^https?:\/\//.test(image)
+  ? image
+  : `${import.meta.env.BASE_URL}${image.replace(/^\//, '')}`;
+const ogImage = new URL(imagePath, siteOrigin).href;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: 'Cloud architect and founder',
+  description: site.description,
+  url: site.url,
+  image: ogImage,
+  email: `mailto:${site.email}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Au ZH',
+    postalCode: '8804',
+    addressCountry: 'CH',
+  },
+  worksFor: {
+    '@type': 'Organization',
+    name: 'LGT Capital Partners',
+  },
+  founderOf: {
+    '@type': 'Organization',
+    name: 'WOMBAT',
+    url: 'https://wombat-gov.dev',
+  },
+  sameAs: site.socials.map((social) => social.url),
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <meta name="color-scheme" content="light" />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Lake Zurich and the Au peninsula seen from Felsenegg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <meta name="theme-color" content={themeColor} />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} — field notes`} href="/feed.xml" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/Newsreader-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    {extraSchema && <script type="application/ld+json" set:html={JSON.stringify(extraSchema)} />}
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="reading-progress" aria-hidden="true"></div>
+    <SiteHeader overlay={headerOverlay} />
+    <main id="main" class="site-main">
+      <slot />
+    </main>
+    <SiteFooter />
+
+    <script>
+      const header = document.querySelector('.site-header');
+      if (header) {
+        let lastY = window.scrollY;
+        const updateHeader = () => {
+          if (header.getAttribute('data-overlay') === 'true') {
+            header.classList.toggle('is-solid', window.scrollY > 40);
+          }
+          const menuOpen = document.querySelector('.menu[open]');
+          const hide = !menuOpen && window.scrollY > lastY && window.scrollY > 140;
+          header.classList.toggle('is-hidden', hide);
+          lastY = window.scrollY;
+        };
+        updateHeader();
+        window.addEventListener('scroll', updateHeader, { passive: true });
+      }
+
+      const menu = document.querySelector('.menu');
+      if (menu) {
+        menu.addEventListener('toggle', () => {
+          document.body.classList.toggle('menu-open', menu.open);
+        });
+        menu.querySelectorAll('a').forEach((link) =>
+          link.addEventListener('click', () => {
+            menu.open = false;
+            document.body.classList.remove('menu-open');
+          })
+        );
+      }
+
+      const progress = document.querySelector('.reading-progress');
+      const prose = document.querySelector('.prose') ?? document.querySelector('.vision-read');
+      if (progress && prose) {
+        const updateProgress = () => {
+          const rect = prose.getBoundingClientRect();
+          const total = rect.height - window.innerHeight;
+          const read = Math.min(Math.max(-rect.top, 0), Math.max(total, 1));
+          progress.style.width = `${(read / Math.max(total, 1)) * 100}%`;
+        };
+        updateProgress();
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        window.addEventListener('resize', updateProgress);
+      }
+
+      const indexLinks = document.querySelectorAll('.principles__index a');
+      const principleEls = document.querySelectorAll('.principle[id]');
+      if (indexLinks.length && principleEls.length && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                indexLinks.forEach((link) =>
+                  link.classList.toggle('is-active', link.getAttribute('href') === `#${entry.target.id}`)
+                );
+              }
+            }
+          },
+          { rootMargin: '-25% 0px -60% 0px' }
+        );
+        principleEls.forEach((el) => observer.observe(el));
+      }
+
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-in');
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+        );
+        reveals.forEach((el) => observer.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('is-in'));
+      }
+
+      const copyButton = document.querySelector('[data-copy-email]');
+      if (copyButton) {
+        copyButton.addEventListener('click', async () => {
+          const email = copyButton.getAttribute('data-copy-email');
+          if (!email) return;
+          try {
+            await navigator.clipboard.writeText(email);
+            const original = copyButton.textContent;
+            copyButton.textContent = 'Copied';
+            setTimeout(() => {
+              copyButton.textContent = original;
+            }, 1800);
+          } catch {
+            window.location.href = `mailto:${email}`;
+          }
+        });
+      }
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('video[autoplay]').forEach((video) => {
+          video.autoplay = false;
+          video.pause();
+        });
+      }
+    </script>
+  </body>
+</html>
