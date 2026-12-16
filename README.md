@@ -97,7 +97,8 @@ The repository includes `.github/workflows/deploy.yml`.
 3. Push to `main`, or run the workflow manually from the Actions tab.
 
 The workflow reads the Pages origin and base path from `actions/configure-pages`, then builds with
-`SITE_URL` and `BASE_URL`. A project site is served at:
+`SITE_URL` and `BASE_URL`. A custom domain is always built for its root; a project site on
+`*.github.io` keeps its `/<repo>/` base. A project site is served at:
 
 `https://<owner>.github.io/<repo>/`
 

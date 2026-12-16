@@ -34,10 +34,26 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
+      - name: Resolve base URL
+        id: base
+        env:
+          PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          # A custom domain is served at its root. Project sites on
+          # *.github.io keep their /repo base path.
+          if [[ "$PAGES_ORIGIN" == *".github.io" ]]; then
+            echo "base_url=$PAGES_BASE_URL" >> "$GITHUB_OUTPUT"
+            echo "Using project base $PAGES_BASE_URL"
+          else
+            echo "base_url=$PAGES_ORIGIN" >> "$GITHUB_OUTPUT"
+            echo "Using custom-domain root $PAGES_ORIGIN"
+          fi
+
       - name: Build
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
-          BASE_URL: ${{ steps.pages.outputs.base_url }}
+          BASE_URL: ${{ steps.base.outputs.base_url }}
         run: npm run build
 
       - name: Disable Jekyll
