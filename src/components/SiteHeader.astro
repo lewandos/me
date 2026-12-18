@@ -1,37 +1,79 @@
 ---
 import { site } from '../data/site';
+import Flag from './Flag.astro';
 
 interface Props {
   overlay?: boolean;
+  lang?: 'en' | 'de';
+  altHref?: string;
 }
 
-const { overlay = false } = Astro.props;
+const { overlay = false, lang = 'en', altHref } = Astro.props;
+const de = lang === 'de';
+const nav = de
+  ? [
+      ['/de/', 'Profil'],
+      ['/de/lebenslauf/', 'Lebenslauf'],
+      ['/vision/', 'Vision (EN)'],
+      ['/speaking/', 'Vorträge (EN)'],
+      ['/work/', 'Arbeit (EN)'],
+    ]
+  : [
+      ['/vision/', 'Vision'],
+      ['/writing/', 'Writing'],
+      ['/speaking/', 'Speaking'],
+      ['/work/', 'Evidence'],
+      ['/about/', 'About'],
+      ['/contact/', 'Contact'],
+    ];
+const switchHref = altHref ?? (de ? '/' : '/de/');
+const switchCode = de ? 'GB' : 'DE';
+const switchName = de ? 'English' : 'Deutsch';
+const switchLabel = de ? 'Read this site in English' : 'Diese Seite auf Deutsch lesen';
 ---
 
 <header class="site-header" data-overlay={overlay ? 'true' : 'false'}>
   <div class="site-header__inner">
-    <a class="brand" href="/" aria-label={`${site.name} — home`}>Sascha Lewandowski</a>
+    <a class="brand" href={de ? '/de/' : '/'} aria-label={`${site.name} — home`}>Sascha Lewandowski</a>
 
     <nav class="site-nav" aria-label="Main">
-      <a href="/vision/">Vision</a>
-      <a href="/writing/">Writing</a>
-      <a href="/work/">Evidence</a>
-      <a href="/about/">About</a>
-      <a href="/contact/">Contact</a>
+      {nav.map(([href, label]) => <a href={href}>{label}</a>)}
     </nav>
 
-    <a class="btn btn--outline header-cta" href="/contact/">Start a conversation</a>
+    <div class="header-actions">
+      <a
+        class="lang-switch"
+        href={switchHref}
+        hreflang={de ? 'en' : 'de'}
+        lang={de ? 'en' : 'de'}
+        title={switchName}
+        aria-label={switchLabel}
+      >
+        <Flag code={switchCode} name={switchName} />
+        <span class="visually-hidden">{switchName}</span>
+      </a>
+      <a class="btn btn--outline header-cta" href={de ? '/de/kontakt/' : '/contact/'}>{de ? 'Kontakt' : 'Get in touch'}</a>
+    </div>
 
     <details class="menu">
       <summary aria-label="Open menu">
         <span class="menu__icon" aria-hidden="true"><span></span><span></span></span>
       </summary>
       <div class="menu__panel">
-        <a href="/vision/">Vision</a>
-        <a href="/writing/">Writing</a>
-        <a href="/work/">Evidence</a>
-        <a href="/about/">About</a>
-        <a href="/contact/">Contact</a>
+        {nav.map(([href, label]) => <a href={href}>{label}</a>)}
+        {de ? (
+          <>
+            <a href="/de/kontakt/">Kontakt</a>
+            <a href="/leadership/">Führung (EN)</a>
+            <a href="/about/">Über mich (EN)</a>
+          </>
+        ) : (
+          <a href="/leadership/">Leadership</a>
+        )}
+        <a class="menu__lang" href={switchHref} hreflang={de ? 'en' : 'de'} lang={de ? 'en' : 'de'}>
+          <Flag code={switchCode} name={switchName} />
+          {switchName}
+        </a>
         <div class="menu__meta">
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <a href={site.socials[0].url} rel="me">LinkedIn</a>

@@ -1,0 +1,296 @@
+---
+import Base from '../../layouts/Base.astro';
+import Flag from '../../components/Flag.astro';
+import { profile } from '../../data/profile';
+import { site } from '../../data/site';
+import { german } from '../../data/german';
+
+const pdf = profile.links.cvPdfDe;
+const intro = profile.links.introductionPdfDe;
+const roleDe = (key: string) => (german.roles as Record<string, typeof german.roles.lgt>)[key];
+const credentialDe = (title: string) =>
+  (german.credentials as Record<string, { detail: string; date: string | null }>)[title];
+const place = (location: string) => german.conferenceLocation[location] ?? location;
+---
+
+<Base
+  lang="de"
+  bodyClass="cv-page"
+  alternatePath="/cv/"
+  title="Lebenslauf | Sascha Lewandowski"
+  description="Vollständiger Lebenslauf von Sascha Lewandowski, Cloud-Architekt und technischer Lead in Au ZH, Schweiz. Erfahrung, Qualifikationen, Sprachen, Vorträge und ausgewählte Projekte."
+  themeColor="#f4f7fa"
+>
+  <section class="cv-hero">
+    <div class="container">
+      <p class="label">Lebenslauf</p>
+      <h1 class="cv-hero__title">{profile.name}</h1>
+      <p class="cv-hero__role">{profile.currentTitle} · {german.location}</p>
+      <p class="cv-hero__contact">
+        <a href={`mailto:${profile.links.email}`}>{profile.links.email}</a>
+        <a href={profile.links.linkedin} rel="me">LinkedIn</a>
+        <a href={profile.links.github} rel="me">GitHub</a>
+        <a href={profile.links.gitlab} rel="me">GitLab</a>
+        <a href={profile.links.xing} rel="me">Xing</a>
+      </p>
+      <dl class="cv-facts">
+        <div><dt>12+</dt><dd>Jahre Infrastruktur</dd></div>
+        <div><dt>9+</dt><dd>Jahre Public Cloud</dd></div>
+        <div><dt>8</dt><dd>Jahre technische Leitung</dd></div>
+        <div><dt>4</dt><dd>Konferenzvorträge</dd></div>
+      </dl>
+      <ul class="cv-skills" aria-label="Kernkompetenzen">
+        <li>AWS</li>
+        <li>Azure</li>
+        <li>Hybrid Cloud</li>
+        <li>Landing Zones</li>
+        <li>Sicherheitsarchitektur</li>
+        <li>Terraform</li>
+        <li>CI/CD</li>
+        <li>Automatisierung</li>
+        <li>Technische Leitung</li>
+      </ul>
+      <div class="cv-hero__actions">
+        <a class="btn" href={pdf} download>Lebenslauf (PDF) <span aria-hidden="true">↓</span></a>
+        <a class="link-arrow" href={intro} download>Vorstellung (PDF) <span class="arrow" aria-hidden="true">↓</span></a>
+        <a class="btn btn--outline" href={pdf} target="_blank" rel="noopener">Lebenslauf drucken</a>
+        <a class="link-arrow" href="/de/">Profilseite <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--profile cv-section--mist">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Profil</h2>
+        <p>Die Kurzfassung.</p>
+      </div>
+      <div class="cv-main">
+        <p class="cv-profile-lead">{german.person.lead}</p>
+        {german.person.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--leadership">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Führung</h2>
+        <p>Technische Leitung, keine disziplinarische Verantwortung.</p>
+      </div>
+      <div class="cv-main">
+        <p>{german.person.leadership}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--outcomes">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Ergebnisse</h2>
+        <p>Evidenz in einer Ansicht.</p>
+      </div>
+      <ul class="cv-outcomes">
+        {german.outcomes.map((item) => (
+          <li><strong>{item.title}</strong> {item.text}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--career">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Werdegang</h2>
+        <p>Die Stationen.</p>
+      </div>
+      <div class="cv-main">
+        <ol class="cv-career">
+          {[...profile.roles].reverse().map((role) => (
+            <li>
+              <span>{role.from}{role.to ? ` — ${role.to}` : ''}</span>
+              <strong>{role.company}</strong>
+              <em>{roleDe(role.logoKey)?.role ?? role.role}</em>
+            </li>
+          ))}
+        </ol>
+        <p class="cv-career__languages">
+          <span>Sprachen</span> Deutsch (Muttersprache) · Englisch (berufspraktisch, LCCI-zertifiziert)
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--experience">
+    <div class="container cv-grid">
+      <p class="cv-print-running">Sascha Lewandowski · Lebenslauf</p>
+      <div class="cv-side">
+        <h2>Berufserfahrung</h2>
+        <p>Zwölf Jahre über Infrastruktur, Public Cloud, hybride Umgebungen und Sicherheit.</p>
+      </div>
+      <div class="cv-entries">
+        {profile.roles.map((role) => {
+          const de = roleDe(role.logoKey);
+          return (
+            <article class="cv-entry">
+              <div class="cv-entry__dates">{role.from}{role.to ? ` — ${role.to}` : ''}</div>
+              <div>
+                <p class="cv-entry__company">
+                  <Flag code={role.country} name={role.countryName} />
+                  <a href={role.companyUrl} rel="noopener">{role.company}</a>
+                </p>
+                <p class="cv-entry__company-about">
+                  {de?.companyDescription ?? role.companyDescription}
+                  <span class="cv-entry__company-url">
+                    ({role.companyUrl.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '')})
+                  </span>
+                </p>
+                <h3 class="cv-entry__role">{de?.role ?? role.role}</h3>
+                <p class="cv-entry__detail">{de?.detail ?? role.detail}</p>
+                {role.scope && <p class="cv-entry__scope"><span>Umfang</span> {de?.scope ?? role.scope}</p>}
+                <ul class="cv-entry__highlights">
+                  {(de?.highlights ?? role.highlights).map((item) => <li>{item}</li>)}
+                </ul>
+                <div class="cv-entry__stack">
+                  {role.stack.map((item) => <span class="tag">{item}</span>)}
+                </div>
+                {role.caseSlug && (
+                  <p class="cv-entry__link">
+                    <a href={`/work/${role.caseSlug}/`}>Fallstudie (EN) →</a>
+                  </p>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--credentials cv-section--mist">
+    <div class="container cv-grid">
+      <p class="cv-print-running">Sascha Lewandowski · Lebenslauf</p>
+      <div class="cv-side">
+        <h2>Qualifikationen</h2>
+        <p>Zertifikate, Auszeichnung und Sprachen.</p>
+      </div>
+      <div class="cv-main">
+        <div class="cv-cols">
+          <ul class="cv-list">
+            {profile.credentials.map((credential) => {
+              const de = credentialDe(credential.title);
+              const date = de ? de.date : credential.date;
+              return (
+                <li>
+                  <strong><Flag code={credential.country} name={credential.countryName} /> {credential.title}</strong>
+                  <span>{de?.detail ?? credential.detail}</span>
+                  <span class="cv-list__meta">{credential.issuer}{date ? ` · ${date}` : ''}</span>
+                </li>
+              );
+            })}
+            <li>
+              <strong><Flag code={profile.awards[0].country} name={profile.awards[0].countryName} /> {profile.awards[0].title}</strong>
+              <span>{german.award.detail}</span>
+              <span class="cv-list__meta">{german.award.issuer}</span>
+            </li>
+          </ul>
+          <ul class="cv-list">
+            {german.languages.map((language) => (
+              <li>
+                <strong>{language.name}</strong>
+                <span>{language.level}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--speaking">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Vorträge</h2>
+        <p>Konferenzen und Fachbeiträge.</p>
+      </div>
+      <div class="cv-cols">
+        <ul class="cv-list">
+          {site.conferences.map((event) => (
+            <li>
+              <strong>
+                {event.url ? <a class="link-underline" href={event.url} rel="noopener">{event.name}</a> : event.name}
+              </strong>
+              <span>{event.displayDate} · {place(event.location)}</span>
+              {event.status === 'upcoming' && <span class="cv-list__meta">Kommend</span>}
+            </li>
+          ))}
+        </ul>
+        <ul class="cv-list">
+          {site.articles.map((article) => (
+            <li>
+              <strong><a class="link-underline" href={article.url} rel="noopener">{article.title}</a></strong>
+              <span>{article.outlet} (EN)</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--recommendations">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Empfehlungen</h2>
+        <p>Von LinkedIn, im Originalwortlaut (Englisch).</p>
+      </div>
+      <div class="cv-main">
+        <div class="recommendations">
+          {site.recommendations.map((recommendation) => (
+            <blockquote class="recommendation">
+              <p>“{recommendation.quote}”</p>
+              <footer>
+                <strong>{recommendation.name}</strong>
+                <span>{recommendation.role} · {recommendation.relation} · {recommendation.date}</span>
+              </footer>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--projects cv-section--mist">
+    <div class="container cv-grid">
+      <p class="cv-print-running">Sascha Lewandowski · Lebenslauf</p>
+      <div class="cv-side">
+        <h2>Ausgewählte Projekte</h2>
+        <p>Plattformen und Migrationen.</p>
+      </div>
+      <ul class="cv-list">
+        {german.professionalProjects.map((project) => (
+          <li>
+            <strong>{project.title}</strong>
+            <span>{project.detail}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--personal">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Persönliche Projekte</h2>
+        <p>Neben der Arbeit gebaut.</p>
+      </div>
+      <ul class="cv-list">
+        {german.personalProjects.map((project) => (
+          <li>
+            <strong>{project.title}</strong>
+            <span>{project.detail}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

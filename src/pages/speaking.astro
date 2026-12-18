@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { profile } from '../data/profile';
+
+const upcoming = site.conferences.filter((event) => event.status === 'upcoming');
+const past = site.conferences.filter((event) => event.status === 'past');
+const topics = [
+  {
+    title: 'Sovereignty and evidence',
+    text: 'What it takes to prove where data lives, who can access it, and that the controls actually ran.',
+  },
+  {
+    title: 'Regulated platform architecture',
+    text: 'Landing zones, guardrails and handover in financial and security-sensitive environments.',
+  },
+  {
+    title: 'Technical leadership',
+    text: 'Decision records, controls in the pipeline, and ownership that survives the architect leaving the room.',
+  },
+  {
+    title: 'Open governance',
+    text: 'Why an open framework, public controls and an RFC process make cloud governance more honest.',
+  },
+  {
+    title: 'AI and automation',
+    text: 'Why AI can accelerate the work without owning the architecture, the governance or the responsibility. Automation is not the same as AI.',
+  },
+];
+
+const eventSchema = upcoming.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Event',
+      name: upcoming[0].name,
+      startDate: upcoming[0].date,
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: { '@type': 'Place', name: upcoming[0].location },
+      performer: { '@type': 'Person', name: profile.name },
+      url: upcoming[0].url,
+    }
+  : undefined;
+---
+
+<Base
+  title="Speaking | Sascha Lewandowski"
+  description="Conference talks by Sascha Lewandowski on cloud sovereignty, evidence, regulated platforms and technical leadership."
+  extraSchema={eventSchema}
+>
+  <section class="page-head">
+    <div class="container">
+      <div class="page-head__label">
+        <span>Speaking</span>
+        <span>Conference talks · 2025—2027</span>
+      </div>
+      <h1 class="page-head__title">Speaking.</h1>
+      <p class="page-head__lead">
+        I speak about the parts of cloud that are hard to fake: sovereignty, evidence, regulated
+        platforms, and the technical leadership that keeps a platform honest after the presentation ends.
+      </p>
+    </div>
+  </section>
+
+  <section class="speaking-section">
+    <div class="container">
+      {upcoming.length > 0 && (
+        <div class="speaking-block">
+          <p class="speaking-label">Upcoming</p>
+          {upcoming.map((event) => (
+            <article class="speaking-event speaking-event--upcoming">
+              <time datetime={event.date}>{event.displayDate}</time>
+              <div>
+                <h2>
+                  {event.url ? <a href={event.url} rel="noopener">{event.name}</a> : event.name}
+                </h2>
+                <p>{event.location}</p>
+              </div>
+              <span class="tag">Upcoming</span>
+            </article>
+          ))}
+        </div>
+      )}
+
+      <div class="speaking-block">
+        <p class="speaking-label">Past</p>
+        {past.map((event) => (
+          <article class="speaking-event">
+            <time datetime={event.date}>{event.displayDate}</time>
+            <div>
+              <h2>
+                {event.url ? <a href={event.url} rel="noopener">{event.name}</a> : event.name}
+              </h2>
+              <p>{event.location}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="speaking-section speaking-section--mist">
+    <div class="container">
+      <div class="speaking-section__head">
+        <p class="speaking-label">Topics</p>
+        <h2>What I bring to a stage.</h2>
+      </div>
+      <div class="speaking-topics">
+        {topics.map((topic) => (
+          <article class="speaking-topic">
+            <h3>{topic.title}</h3>
+            <p>{topic.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="speaking-section">
+    <div class="container">
+      <div class="speaking-section__head">
+        <p class="speaking-label">Selected talks</p>
+        <h2>Recent sessions.</h2>
+      </div>
+      <div class="speaking-talks">
+        {site.talks.map((talk) => (
+          <article class="speaking-talk">
+            <p class="speaking-label">{talk.venue}</p>
+            <h3>{talk.title}</h3>
+            {talk.note && <p>{talk.note}</p>}
+            {talk.url && <a class="link-arrow" href={talk.url} rel="noopener">Session page <span class="arrow" aria-hidden="true">→</span></a>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="speaking-section">
+    <div class="container speaking-bio">
+      <figure class="speaking-bio__portrait">
+        <img src="/images/portrait/sascha.webp" alt="Sascha Lewandowski" width="1000" height="563" loading="lazy" />
+        <figcaption>Au ZH, Switzerland · Photo: LGT Capital Partners</figcaption>
+      </figure>
+      <div>
+        <p class="speaking-label">Short bio</p>
+        <h2>Cloud architect and technical lead.</h2>
+        <p>
+          Sascha Lewandowski is a cloud architect in Au ZH, Switzerland. He has spent twelve years
+          building and running infrastructure on Linux, AWS, Azure and hybrid estates, and works as
+          technical lead for a team of four on a regulated Azure platform in financial services. He
+          founded WOMBAT, an open-source framework for sovereign, audit-ready cloud.
+        </p>
+        <div class="speaking-actions">
+          <a class="link-arrow" href="/about/">About and CV <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link-arrow" href="/contact/">Invite me to speak <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

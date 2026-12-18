@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile } from '../data/profile';
+
+const practices = [
+  {
+    title: 'Decision records',
+    text:
+      'Every architecture decision that changes a boundary or a control gets a short decision record in the repository, written with the team, so the next engineer can reconstruct why.',
+  },
+  {
+    title: 'Controls in the pipeline',
+    text:
+      'Security and compliance controls run in the pipeline against the real code and configuration. Every exception has an owner and a review date.',
+  },
+  {
+    title: 'Ownership and runbooks',
+    text:
+      'Each engineer owns a platform area and presents its decisions. Every operational change leaves a runbook and a named operator who is not its author.',
+  },
+];
+
+const examples = [
+  {
+    href: '/work/aws-landing-zone/',
+    label: 'FLOWFACT',
+    title: 'A baseline another team could replay',
+    text: 'A multi-account AWS landing zone with identity, networking, logging and guardrails in code.',
+  },
+  {
+    href: '/work/hybrid-cloud/',
+    label: 'SMS digital',
+    title: 'A tested path, approved by the network team',
+    text: 'AWS and Azure connectivity with one documented route, security criteria and repeatable automation.',
+  },
+  {
+    href: '/work/azure-platform/',
+    label: 'LGT Capital Partners',
+    title: 'Controls a team can run and an auditor can check',
+    text: 'Azure landing-zone patterns, explicit security controls and automation built for handover.',
+  },
+];
+---
+
+<Base
+  title="Leadership | Sascha Lewandowski"
+  description="How Sascha Lewandowski leads technical cloud work: decision records, controls in the pipeline, ownership, runbooks and mentoring."
+>
+  <section class="page-head">
+    <div class="container">
+      <div class="page-head__label">
+        <span>Leadership</span>
+        <span>Technical lead · team of four</span>
+      </div>
+      <h1 class="page-head__title">Lead the work,<br />not the org chart.</h1>
+      <p class="page-head__lead">
+        I have worked as a technical lead for about eight years. At SMS digital and at LGT Capital
+        Partners I led the technical work of a team of four: architecture, reviews, controls and the
+        handover that lets other engineers run the platform without me.
+      </p>
+    </div>
+  </section>
+
+  <section class="speaking-section">
+    <div class="container">
+      <p class="speaking-label">How I lead</p>
+      <div class="leadership-practices">
+        {practices.map((practice, index) => (
+          <article class="leadership-practice">
+            <span class="leadership-practice__number">{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h2>{practice.title}</h2>
+              <p>{practice.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="speaking-section speaking-section--mist">
+    <div class="container">
+      <div class="speaking-section__head">
+        <p class="speaking-label">In practice</p>
+        <h2>Three places this mattered.</h2>
+      </div>
+      <div class="leadership-examples">
+        {examples.map((example) => (
+          <a class="leadership-example" href={example.href}>
+            <span>{example.label}</span>
+            <h3>{example.title}</h3>
+            <p>{example.text}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="speaking-section">
+    <div class="container leadership-people">
+      <div>
+        <p class="speaking-label">Developing engineers</p>
+        <h2>I have developed four to five junior engineers.</h2>
+        <p>
+          I give engineers a platform area to own, not only tickets to close. They present their
+          decisions, run their part of the platform and learn to explain the trade-offs to people outside
+          the team.
+        </p>
+        <p class="leadership-quote">
+          “Sascha consistently demonstrated outstanding mentorship skills, remarkable breadth of knowledge
+          and an impressive ability to navigate complex cloud technologies.”
+          <span>Deepthi Magaji, Cloud Platform Engineer · LinkedIn, June 2023</span>
+        </p>
+      </div>
+      <div class="leadership-facts">
+        <div><strong>8 yrs</strong><span>technical lead</span></div>
+        <div><strong>4</strong><span>engineers in the team</span></div>
+        <div><strong>4–5</strong><span>junior engineers developed</span></div>
+        <div><strong>0</strong><span>line-management claims</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="speaking-section speaking-section--mist">
+    <div class="container speaking-cta">
+      <p class="speaking-label">Next</p>
+      <h2>Bring me the platform everyone is afraid to touch.</h2>
+      <p>
+        I lead technical work on regulated cloud platforms. If you want the longer version, read the thesis
+        or the evidence.
+      </p>
+      <div class="speaking-actions">
+        <a class="btn" href="/contact/">Get in touch <span aria-hidden="true">→</span></a>
+        <a class="link-arrow" href="/vision/">Read the thesis <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="link-arrow" href="/work/">See the evidence <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</Base>

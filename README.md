@@ -28,7 +28,13 @@ Sascha, not a product; WOMBAT lives in the work index and its own dossier.
 | `/work/[slug]/` | Case file template |
 | `/wombat/` | WOMBAT project dossier: 8 pillars, steps, product screenshots, founder role |
 | `/about/` | The person, the CV, credentials, credentials logos, founder note, print |
+| `/cv/` | Plain HTML CV, print view, merged PDF and standalone introduction PDF |
+| `/speaking/` | Conference talks, upcoming events, topics and speaker bio |
+| `/leadership/` | Technical leadership: practices, examples and developing engineers |
 | `/contact/` | The invitation |
+| `/de/` | German profile landing: facts, profile, leadership, outcomes, career, work and contact |
+| `/de/lebenslauf/` | German CV page and the source of the German PDF |
+| `/de/kontakt/` | German contact page |
 | `/imprint/`, `/privacy/`, `/credits/` | Site information, privacy, image credits |
 
 ## Run it
@@ -77,8 +83,11 @@ Use `##` and `###` for sections. The article page supplies the `h1`. Post card i
   links, images.
 - `src/data/site.ts` holds the person, experience, credentials, talks, articles, projects, socials,
   company logos, and credential logos.
-- `/about/` renders the CV, company and credential logos, the **Print this CV** action, and a download
-  link to the PDF at `public/downloads/sascha-lewandowski-cv.pdf`.
+- `/about/` and `/cv/` render the CV; `/cv/` is the plain HTML version and the source of the PDF.
+- The CV PDF is a **cover + 4-page CV** at `public/downloads/sascha-lewandowski-cv.pdf`.
+- The one-page introduction is also available at
+  `public/downloads/sascha-lewandowski-introduction.pdf`.
+- `npm run build:cv` regenerates both PDFs.
 
 ### Design
 
@@ -114,8 +123,8 @@ To test a project-site build locally:
 SITE_URL=https://example.github.io BASE_URL=https://example.github.io/cv_sascha npm run build
 ```
 
-To use `www.lewandos.me` with GitHub Pages, set the custom domain in **Settings → Pages** and point
-DNS at GitHub Pages. The workflow will then build with base `/`. No `CNAME` file is committed because
+The live GitHub Pages custom domain is **`lewandos.me`**; `www.lewandos.me` redirects to it. Set the
+custom domain in **Settings → Pages** and point DNS at GitHub Pages. The workflow will then build with base `/`. No `CNAME` file is committed because
 that would pin the repository to the domain before DNS is ready.
 
 GitHub Pages ignores `public/_redirects` and `public/_headers`; those remain Cloudflare-specific. The
@@ -125,10 +134,10 @@ old WordPress redirects therefore do not apply on GitHub Pages.
 
 - Build command: `npm run build`
 - Output directory: `dist`
-- No environment variables; the default site is `https://www.lewandos.me`
+- No environment variables; the default site is `https://lewandos.me`
 
-The canonical domain is **`https://www.lewandos.me`** (the live site redirects `lewandos.me` to
-`www.lewandos.me`). If it ever changes, update:
+The canonical domain is **`https://lewandos.me`** (the live site redirects `www.lewandos.me` to
+`lewandos.me`). If it ever changes, update:
 
 1. `astro.config.mjs` → default `site`
 2. `src/data/site.ts` → default URL

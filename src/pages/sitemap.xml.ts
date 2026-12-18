@@ -2,7 +2,7 @@ import { getCollection } from 'astro:content';
 import { site } from '../data/site';
 import { work } from '../data/work';
 
-const pages = ['/', '/work/', '/wombat/', '/vision/', '/writing/', '/about/', '/contact/', '/credits/', '/imprint/', '/privacy/'];
+const pages = ['/', '/work/', '/wombat/', '/vision/', '/leadership/', '/speaking/', '/writing/', '/about/', '/cv/', '/contact/', '/credits/', '/imprint/', '/privacy/', '/de/', '/de/lebenslauf/', '/de/kontakt/'];
 
 export async function GET() {
   const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(

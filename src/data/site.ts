@@ -1,26 +1,27 @@
+import { profile } from './profile';
+
 export const site = {
-  name: 'Sascha Lewandowski',
+  name: profile.name,
   firstName: 'Sascha',
   lastName: 'Lewandowski',
   monogram: 'S/L',
-  role: 'Cloud architect',
+  role: profile.headline,
   credential: 'IT-Security Officer (TÜV)',
-  location: 'Au ZH, Switzerland',
+  location: profile.location,
   address: '8804 Au ZH, Switzerland',
   email: 'sle-page@it-lew.de',
-  url: `${(import.meta.env.SITE ?? 'https://www.lewandos.me').replace(/\/$/, '')}${import.meta.env.BASE_URL ?? '/'}`.replace(/\/$/, ''),
+  url: `${(import.meta.env.SITE ?? 'https://lewandos.me').replace(/\/$/, '')}${import.meta.env.BASE_URL ?? '/'}`.replace(/\/$/, ''),
   title: 'The Provable Cloud — Sascha Lewandowski',
   description:
-    'Independent cloud architecture for regulated enterprises: sovereignty, neutral criteria, verifiable evidence, and open governance. By Sascha Lewandowski, cloud architect in Au ZH, Switzerland.',
+    'Cloud architecture for regulated enterprises: sovereignty, neutral criteria, verifiable evidence, and open governance. By Sascha Lewandowski, cloud architect and technical lead in Au ZH, Switzerland.',
   tagline: 'Cloud systems, built to hold.',
-  heroLabel: 'Cloud architect · founder · Au ZH',
+  heroLabel: 'Cloud architect and technical lead · Zurich area',
   heroCopy:
     'I design and run cloud platforms for regulated enterprises. I’m also the founder of WOMBAT, the open framework for sovereign, secure, audit-ready infrastructure.',
   heroProof: ['Founder of WOMBAT', 'Cloud Native Rockstar', 'TÜV-certified IT-Security Officer', '12 years in infrastructure'],
-  availability: 'Open to select architecture and advisory conversations.',
   stats: [
     { value: 12, suffix: '+', label: 'years in infrastructure' },
-    { value: 8, suffix: '+', label: 'years in public cloud' },
+    { value: profile.yearsPublicCloud, suffix: '+', label: 'years in public cloud' },
     { value: 75, suffix: '%', label: 'savings in selected cost fields' },
     { value: 3, suffix: '', label: 'platforms: AWS, Azure, hybrid' },
   ],
@@ -116,128 +117,9 @@ export const site = {
     { name: 'Puppet', src: '/images/logos/puppet.svg', key: 'puppet', country: 'US', countryName: 'United States', width: 1000, height: 433 },
     { name: 'Cloud Native Conference', src: '/images/logos/cloud-native-conference.webp', key: 'cn', country: 'DE', countryName: 'Germany', width: 1020, height: 419 },
   ],
-  experience: [
-    {
-      from: 'Pre-2013',
-      to: '',
-      company: 'Dresen',
-      companyUrl: 'https://dresen.de/',
-      companyDescription:
-        'Family-owned, multi-brand car dealership group based in Neuss, with 20+ locations across North Rhine-Westphalia.',
-      role: 'System administrator',
-      detail:
-        'Built the company’s first private cloud for 20+ car dealerships and its head office.',
-      logoKey: 'dresen',
-      country: 'DE',
-      countryName: 'Germany',
-      stack: ['Private cloud', 'Document sharing'],
-      highlights: [
-        'Built the first private cloud for 20+ car dealerships and the head office.',
-        'Presented the shared document platform for the IHK.',
-      ],
-    },
-    {
-      from: '2013',
-      to: '2016',
-      company: 'reuter.de',
-      companyUrl: 'https://www.reuter.de/',
-      companyDescription:
-        'Family-owned German online retailer for bathrooms, lighting, and furniture, based in Mönchengladbach.',
-      role: 'System administrator',
-      detail:
-        'Windows and Linux systems, in-house IT and web servers. Responsible for monitoring the server estate.',
-      logoKey: 'reuter',
-      country: 'DE',
-      countryName: 'Germany',
-      stack: ['Windows', 'Linux', 'Monitoring'],
-      highlights: [
-        'Ran the in-house IT and web server estate.',
-        'Owned system and server monitoring across the estate.',
-      ],
-    },
-    {
-      from: '2016',
-      to: '2019',
-      company: 'FLOWFACT',
-      companyUrl: 'https://www.flowfact.de/',
-      companyDescription:
-        'Real-estate CRM and broker software; part of Scout24 during this period.',
-      role: 'Linux administrator, cloud engineer',
-      detail:
-        'Ran and maintained the AWS infrastructure behind FLOWFACT’s SaaS platform, plus Linux and Microsoft SQL Server administration.',
-      logoKey: 'flowfact',
-      country: 'DE',
-      countryName: 'Germany',
-      stack: ['AWS', 'CloudFormation', 'IAM', 'Linux', 'MSSQL'],
-      highlights: [
-        'Built a multi-account AWS landing zone: 10 accounts, one baseline, under three months.',
-        'Ran the AWS infrastructure behind the SaaS platform.',
-      ],
-      caseSlug: 'aws-landing-zone',
-    },
-    {
-      from: '2019',
-      to: '2023',
-      company: 'SMS digital',
-      companyUrl: 'https://www.sms-group.com/company/our-brands/sms-digital',
-      companyDescription:
-        'Digital subsidiary of SMS group, building IIoT and software solutions for the steel and metals industry.',
-      role: 'Senior cloud engineer',
-      detail:
-        'Hybrid cloud architecture, security architecture (TÜV certified), and DevOps automation across CI/CD and continuous testing.',
-      logoKey: 'sms',
-      country: 'DE',
-      countryName: 'Germany',
-      stack: ['AWS', 'Azure', 'Transit Gateway', 'Terraform', 'CI/CD'],
-      highlights: [
-        'Designed and tested the hybrid path between AWS, Azure, and the estate; security approved, not assumed.',
-        'Up to 75% savings in selected cost fields; Cloud Native Rockstar award.',
-      ],
-      caseSlug: 'hybrid-cloud',
-    },
-    {
-      from: '2023',
-      to: 'Present',
-      company: 'LGT Capital Partners',
-      companyUrl: 'https://www.lgtcp.com/',
-      companyDescription:
-        'Global specialist in alternative investing and part of LGT Group, the Liechtenstein bank owned by the Princely Family.',
-      role: 'Cloud architect, senior cloud engineer',
-      detail:
-        'Azure platform architecture and management for a regulated financial environment. Security, automation, and infrastructure as code.',
-      logoKey: 'lgt',
-      country: 'CH',
-      countryName: 'Switzerland',
-      stack: ['Azure', 'Infrastructure as code', 'CI/CD', 'Security'],
-      highlights: [
-        'Azure platform architecture for a regulated financial environment.',
-        'Controls explicit, automation repeatable, and the platform built for handover.',
-      ],
-      caseSlug: 'azure-platform',
-    },
-  ],
-  certifications: [
-    {
-      title: 'IT-Security Officer (TÜV)',
-      detail: 'Certified by TÜV Rheinland on 9 May 2019.',
-      country: 'DE',
-      countryName: 'Germany',
-    },
-    {
-      title: 'LCCI Business English',
-      detail: 'Business English examination, passed with distinction.',
-      country: 'GB',
-      countryName: 'United Kingdom',
-    },
-    { title: 'Puppet certified', detail: 'Infrastructure as code with Puppet.', country: 'US', countryName: 'United States' },
-  ],
-  award: {
-    title: 'Cloud Native Rockstar',
-    detail:
-      'Awarded at the Cloud Native Conference for the way we used cloud to save up to 75% in different cost fields.',
-    country: 'DE',
-    countryName: 'Germany',
-  },
+  experience: profile.roles,
+  certifications: profile.credentials,
+  award: profile.awards[0],
   talks: [
     {
       title: 'Next-Gen Security: Cloud Native Firewalls richtig implementieren',
@@ -246,6 +128,12 @@ export const site = {
     {
       title: 'Event-driven Cloud Native Architecture — Wenn Container die Lösung sind',
       venue: 'Cloud Native Conference',
+    },
+    {
+      title: 'Keep Calm, AI Isn’t Taking Your Job – Warum Automatisierung ≠ KI ist und Menschen unersetzlich bleiben',
+      venue: 'CCX Cloud Computing Conference 2026',
+      url: 'https://www.ccxconference.de/2026-speaker-lewandowski-sascha',
+      note: 'AI accelerates repetitive work; architecture, governance and responsibility stay human.',
     },
   ],
   articles: [
@@ -294,7 +182,7 @@ export const site = {
     {
       title: 'Cost optimisation',
       detail:
-        'Cloud cost work recognised with the Cloud Native Rockstar award, with savings up to 75% in several fields.',
+        'Cloud cost work recognised with the Cloud Native Rockstar award. Measured as full month before vs after, selected cost fields.',
     },
   ],
   personalProjects: [
@@ -310,10 +198,9 @@ export const site = {
     },
     { title: 'Honor.News', detail: 'Blog, server support, and programming.' },
   ],
-  languages: [
-    { name: 'German', level: 'Native' },
-    { name: 'English', level: 'Professional, LCCI certified' },
-  ],
+  languages: profile.languages,
+  conferences: profile.conferences,
+  recommendations: profile.recommendations,
   testimonials: [
     {
       quote:

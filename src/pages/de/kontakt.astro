@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+import { german } from '../../data/german';
+
+const socials = Object.fromEntries(site.socials.map((s) => [s.label, s.url]));
+---
+
+<Base
+  lang="de"
+  alternatePath="/contact/"
+  title="Kontakt | Sascha Lewandowski"
+  description="Kontakt zu Sascha Lewandowski: für eine Rolle, eine Architekturfrage oder eine Zusammenarbeit."
+>
+  <section class="contact-page">
+    <div class="container contact-grid">
+      <div>
+        <p class="label">Kontakt · 2026</p>
+        <h1 class="contact-title">Melden Sie sich.</h1>
+        <p class="contact-copy">
+          Für eine Rolle, eine Architekturfrage oder eine Zusammenarbeit senden Sie mir eine kurze
+          Nachricht. Ich antworte innerhalb von zwei Werktagen.
+        </p>
+        <p class="contact-copy">
+          {german.person.lead}
+        </p>
+      </div>
+
+      <div class="contact-card">
+        <p class="contact-card__label">Direkter Kontakt</p>
+        <a class="contact-card__email" href={`mailto:${site.email}`}>{site.email}</a>
+        <div class="contact-links">
+          <a href={socials.LinkedIn} rel="me">LinkedIn</a>
+          <a href={socials.GitHub} rel="me">GitHub</a>
+          <a href={socials.GitLab} rel="me">GitLab</a>
+          <a href={socials.Xing} rel="me">Xing</a>
+        </div>
+        <p class="contact-note">
+          In Au ZH, Schweiz. Für ein Gespräch senden Sie eine Zeile und einen Zeitpunkt, der Ihnen passt.
+        </p>
+        <a class="btn" href={`mailto:${site.email}?subject=Hallo%20von%20lewandos.me`}>E-Mail senden <span aria-hidden="true">→</span></a>
+        <button class="btn btn--outline" type="button" data-copy-email={site.email}>E-Mail kopieren</button>
+      </div>
+    </div>
+  </section>
+</Base>

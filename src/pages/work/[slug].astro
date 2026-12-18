@@ -15,8 +15,8 @@ const next = getWork(study.next) ?? work[0];
 ---
 
 <Base
-  title={`${study.title} — a case study — Sascha Lewandowski`}
-  description={study.subtitle}
+  title={study.metaTitle}
+  description={study.metaDescription}
   type="article"
 >
   <article class="case-page">
@@ -24,11 +24,54 @@ const next = getWork(study.next) ?? work[0];
       <div class="container">
         <div class="case-hero__meta">
           <span>{study.category}</span>
+          <span>{study.employer}</span>
           <span>{study.year}</span>
           <span>{study.role}</span>
         </div>
         <h1 class="case-hero__title">{study.title}</h1>
         <p class="case-hero__sub">{study.subtitle}</p>
+
+        <div class="case-summary">
+          <p class="case-summary__label">In short</p>
+          <p class="case-summary__text">{study.short}</p>
+        </div>
+
+        <dl class="case-facts">
+          <div>
+            <dt>Employer</dt>
+            <dd>{study.employer}</dd>
+          </div>
+          <div>
+            <dt>Period</dt>
+            <dd>{study.year}</dd>
+          </div>
+          <div>
+            <dt>Role</dt>
+            <dd>{study.role}</dd>
+          </div>
+          {study.team && (
+            <div>
+              <dt>Team</dt>
+              <dd>{study.team}</dd>
+            </div>
+          )}
+          {study.context && (
+            <div>
+              <dt>Context</dt>
+              <dd>{study.context}</dd>
+            </div>
+          )}
+          <div class="case-facts__wide">
+            <dt>Scope</dt>
+            <dd>{study.scope}</dd>
+          </div>
+          <div class="case-facts__wide">
+            <dt>Result</dt>
+            <dd>{study.result}</dd>
+          </div>
+        </dl>
+        {study.resultNote && <p class="case-note">{study.resultNote}</p>}
+        {study.note && <p class="case-note">{study.note}</p>}
       </div>
       <div class="case-hero__media">
         <img src={study.image} alt={study.imageAlt} width="1600" height="1200" />
@@ -38,6 +81,10 @@ const next = getWork(study.next) ?? work[0];
     <div class="case-body">
       <div class="container case-body__grid">
         <aside class="case-side">
+          <div class="case-side__block">
+            <p class="case-side__label">Employer</p>
+            <p class="case-side__value">{study.employer}</p>
+          </div>
           <div class="case-side__block">
             <p class="case-side__label">Role</p>
             <p class="case-side__value">{study.role}</p>

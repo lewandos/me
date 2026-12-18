@@ -5,11 +5,16 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/rewrite-paths.mjs",
+    "build": "astro build && node scripts/rewrite-paths.mjs && node scripts/check-placeholders.mjs",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "build:cv": "npm run build && node scripts/build-cv.mjs"
   },
   "dependencies": {
     "astro": "^7.5.1"
+  },
+  "devDependencies": {
+    "pdf-lib": "^1.17.1",
+    "playwright-core": "^1.66.1"
   }
 }

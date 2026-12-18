@@ -8,8 +8,9 @@ import { wombat } from '../data/wombat';
 ---
 
 <Base
-  title="About — Sascha Lewandowski"
-  description="Cloud architect in Au ZH, Switzerland. Founder of an open-source cloud framework. Twelve years across Linux, AWS, Azure, hybrid cloud, and security. Full CV, credentials, talks, and projects."
+  title="About Sascha Lewandowski"
+  description="Roles, credentials and languages of a Zurich-based cloud architect. Employers: FLOWFACT, SMS digital, LGT Capital Partners."
+  alternatePath="/de/"
 >
   <section class="about-head">
     <div class="container">
@@ -19,14 +20,16 @@ import { wombat } from '../data/wombat';
           <p class="cv-print-name">Sascha Lewandowski · sle-page@it-lew.de · 8804 Au ZH, Switzerland</p>
           <h1 class="about-head__title">From plan to production.</h1>
           <p class="about-head__copy">
-            I build the layer between ambitious plans and production: the landing zone, the guardrails, and
-            the automation that lets a team move without breaking the estate. I founded an open-source
-            framework for sovereign, secure, audit-ready cloud.
+            I am a cloud architect based in Au ZH on Lake Zurich. For 12 years I have built and run
+            infrastructure on Linux, AWS, Azure and hybrid setups, most recently an Azure platform for a
+            regulated financial firm. I also founded WOMBAT, an open-source framework for reviewing cloud
+            architectures against compliance requirements.
           </p>
           <div class="about-head__actions">
-            <button class="btn" id="print-cv" type="button">Print this CV</button>
+            <a class="btn" href="/downloads/sascha-lewandowski-cv.pdf" target="_blank" rel="noopener">Print this CV</a>
             <a class="link-arrow" href="/downloads/sascha-lewandowski-cv.pdf" download>Download PDF <span class="arrow" aria-hidden="true">↓</span></a>
-            <a class="link-arrow" href="/contact/">Start a conversation <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="link-arrow" href="/cv/">CV as web page <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="link-arrow" href="/contact/">Get in touch <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
         <div>
@@ -45,6 +48,9 @@ import { wombat } from '../data/wombat';
           </div>
         ))}
       </div>
+      <p class="about-stats-note">
+        <sup>†</sup> Full month before vs full month after, selected cost fields at SMS digital.
+      </p>
     </div>
   </section>
 
@@ -55,7 +61,18 @@ import { wombat } from '../data/wombat';
         <p>The short version, and the longer one.</p>
       </div>
       <div class="cv-main">
-        {vision.person.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        {vision.person.paragraphs.slice(1).map((paragraph) => <p>{paragraph}</p>)}
+
+        <div class="leadership-note">
+          <p class="leadership-note__label">Leadership</p>
+          <p>
+            I have worked as a technical lead for about eight years. At SMS digital and at LGT Capital
+            Partners I was the technical lead of a team of four. Over my career I have developed four to
+            five junior engineers.
+          </p>
+          <a class="link-arrow" href="/leadership/">How I lead <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+
         <div class="founder-note" style="margin-top: 28px">
           <img src={wombat.images.mark} alt="" width="84" height="84" loading="eager" />
           <div>
@@ -109,6 +126,7 @@ import { wombat } from '../data/wombat';
                 <h3>{role.role}</h3>
                 <p class="xp__company-about">{role.companyDescription}</p>
                 <p class="xp__detail">{role.detail}</p>
+                {role.scope && <p class="xp__scope"><span>Scope</span> {role.scope}</p>}
                 <ul class="xp__highlights">
                   {role.highlights.map((item) => <li>{item}</li>)}
                 </ul>
@@ -156,11 +174,13 @@ import { wombat } from '../data/wombat';
               <li>
                 <strong><Flag code={certification.country} name={certification.countryName} /> {certification.title}</strong>
                 <span>{certification.detail}</span>
+                <span class="cv-list__meta">{certification.issuer}{certification.date ? ` · ${certification.date}` : ''}</span>
               </li>
             ))}
             <li>
               <strong><Flag code={site.award.country} name={site.award.countryName} /> {site.award.title}</strong>
               <span>{site.award.detail}</span>
+              <span class="cv-list__meta">{site.award.issuer}{site.award.date ? ` · ${site.award.date}` : ''}</span>
             </li>
           </ul>
           <ul class="cv-list">
@@ -198,17 +218,21 @@ import { wombat } from '../data/wombat';
       <div class="cv-side">
         <h2>Speaking & writing</h2>
         <p>
-          Speaker at the Cloud Native Conference (three appearances) and two conferences in 2026. Also at
-          the Gartner Cloud, Infrastructure Strategy Conference, London, mid-June.
+          Speaker at the Cloud Native Conference (2025, 2026 and upcoming 2027) and the Cloud Computing
+          Conference (CCX) 2026. Also at the Gartner Cloud, Infrastructure Strategy Conference, London,
+          mid-June.
         </p>
       </div>
       <div class="cv-cols">
         <div>
           <ul class="cv-list">
-            {site.talks.map((talk) => (
+            {site.conferences.map((event) => (
               <li>
-                <strong>{talk.title}</strong>
-                <span>{talk.venue}</span>
+                <strong>
+                  {event.url ? <a class="link-underline" href={event.url} rel="noopener">{event.name}</a> : event.name}
+                </strong>
+                <span>{event.displayDate} · {event.location}</span>
+                {event.status === 'upcoming' && <span class="cv-list__meta">Upcoming</span>}
               </li>
             ))}
           </ul>
@@ -222,6 +246,28 @@ import { wombat } from '../data/wombat';
               </li>
             ))}
           </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--recommendations">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Recommendations</h2>
+        <p>What colleagues say.</p>
+      </div>
+      <div class="cv-main">
+        <div class="recommendations">
+          {site.recommendations.map((recommendation) => (
+            <blockquote class="recommendation">
+              <p>“{recommendation.quote}”</p>
+              <footer>
+                <strong>{recommendation.name}</strong>
+                <span>{recommendation.role} · {recommendation.relation} · {recommendation.date}</span>
+              </footer>
+            </blockquote>
+          ))}
         </div>
       </div>
     </div>
@@ -244,7 +290,7 @@ import { wombat } from '../data/wombat';
     </div>
   </section>
 
-  <section class="cv-section">
+  <section class="cv-section cv-section--personal">
     <div class="container cv-grid">
       <div class="cv-side">
         <h2>Personal projects</h2>
@@ -263,7 +309,3 @@ import { wombat } from '../data/wombat';
 
   <Invitation />
 </Base>
-
-<script>
-  document.getElementById('print-cv')?.addEventListener('click', () => window.print());
-</script>
