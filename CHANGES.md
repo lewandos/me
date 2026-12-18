@@ -533,3 +533,19 @@ Scope decision: German covers the pages a German-speaking recruiter needs, not t
 - Print fix found while checking the German CV: side headings in the 25mm print column overflowed into
   the CV body (“Recommendations” by 19px, “Berufserfahrung” by 6px). The print column is now 28mm with
   9.5pt headings and hyphenation; both languages measure clean, and both PDFs stay at 5 pages.
+
+## Open Graph URLs — base path collision
+
+The deployed site served `og:image` as `https://lewandos.meog-pinterest.jpg/` and
+`twitter:image` as `https://lewandos.meog.jpg/`, so every share preview (Facebook, X, LinkedIn,
+Pinterest) reported that the image could not be loaded.
+
+- Cause: the GitHub Actions workflow exported a variable literally named `BASE_URL`. Vite promotes
+  that name into `import.meta.env.BASE_URL`, shadowing the real base path, so
+  `origin + '/og-pinterest.jpg'` became `https://lewandos.meog-pinterest.jpg`. It reproduced locally
+  with `BASE_URL=https://lewandos.me npm run build`.
+- Fix: the CI variable is now `SITE_BASE_URL` (workflow, `astro.config.mjs`, `scripts/rewrite-paths.mjs`),
+  and `src/utils/base.ts` normalises `import.meta.env.BASE_URL` to a path so a stray `BASE_URL` can no
+  longer corrupt asset, canonical, hreflang or sitemap URLs. Used by `Base.astro` and `site.url`.
+- Verified with three builds: custom domain, project site under `/cv_sascha/`, and the legacy
+  `BASE_URL` environment. Each produced correct absolute URLs, canonical, hreflang and sitemap entries.
