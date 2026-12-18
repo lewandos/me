@@ -5,8 +5,8 @@ import { vision } from '../data/vision';
 ---
 
 <Base
-  title="The Provable Cloud — the vision — Sascha Lewandowski"
-  description="The full argument for provable cloud: sovereignty, neutral criteria, verifiable evidence, and open governance."
+  title="Make the cloud provable"
+  description="Why cloud architecture should be checked with evidence, and how that changes the way a team works."
   headerOverlay
   themeColor="#cfe3f7"
 >
@@ -27,6 +27,15 @@ import { vision } from '../data/vision';
         <a class="link-arrow" href="#principles">Principles <span class="arrow" aria-hidden="true">→</span></a>
         <a class="link-arrow" href="/work/">Evidence <span class="arrow" aria-hidden="true">→</span></a>
         <a class="link-arrow" href="#person">The person <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="vision-short">
+    <div class="container">
+      <div class="case-summary">
+        <p class="case-summary__label">In short</p>
+        <p class="case-summary__text">{vision.short}</p>
       </div>
     </div>
   </section>
@@ -54,6 +63,8 @@ import { vision } from '../data/vision';
           “{vision.premise.quote}”
           <cite>{vision.premise.quoteSource}</cite>
         </blockquote>
+
+        <p class="vision-balance">{vision.balance}</p>
       </div>
     </section>
 
@@ -135,10 +146,37 @@ import { vision } from '../data/vision';
           {vision.person.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
           <div class="person__links">
             <a class="link-arrow" href="/about/">The CV <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="link-arrow" href="/contact/">Start a conversation <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="link-arrow" href="/contact/">Get in touch <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="leadership">
+    <div class="container">
+      <div class="chapter__head">
+        <span class="chapter__label">Leadership</span>
+        <span class="chapter__note">How I lead technical work</span>
+      </div>
+      <h2 class="chapter__title">How I lead technical work.</h2>
+      <p class="chapter__lead">{vision.leadership}</p>
+    </div>
+  </section>
+
+  <section class="vision-glossary-section">
+    <div class="container">
+      <details class="vision-glossary">
+        <summary>Terms used on this page</summary>
+        <dl>
+          {vision.glossary.map((entry) => (
+            <>
+              <dt><abbr title={entry.definition}>{entry.term}</abbr></dt>
+              <dd>{entry.definition}</dd>
+            </>
+          ))}
+        </dl>
+      </details>
     </div>
   </section>
 
@@ -153,7 +191,7 @@ import { vision } from '../data/vision';
         <h2 class="invitation__title">{vision.invitation.title}</h2>
         <p class="invitation__copy">{vision.invitation.copy}</p>
         <div class="invitation__actions">
-          <a class="btn" href="/contact/">Start a conversation <span aria-hidden="true">→</span></a>
+          <a class="btn" href="/contact/">Get in touch <span aria-hidden="true">→</span></a>
           <a class="link-arrow" href={`mailto:${site.email}`}>or email {site.email}</a>
         </div>
       </div>

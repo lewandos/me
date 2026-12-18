@@ -1,47 +1,83 @@
 ---
 import { site } from '../data/site';
 
+interface Props {
+  lang?: 'en' | 'de';
+  altHref?: string;
+}
+
+const { lang = 'en', altHref } = Astro.props;
+const de = lang === 'de';
 const year = new Date().getFullYear();
 const socials = Object.fromEntries(site.socials.map((s) => [s.label, s.url]));
+const home = de ? '/de/' : '/';
+const switchHref = altHref ?? (de ? '/' : '/de/');
+const labels = de
+  ? { explore: 'Entdecken', elsewhere: 'Anderswo', contact: 'Kontakt', cta: 'Kontakt' }
+  : { explore: 'Explore', elsewhere: 'Elsewhere', contact: 'Contact', cta: 'Get in touch' };
 ---
 
 <footer class="site-footer">
   <div class="container">
     <div class="footer__grid">
       <div class="footer__brand">
-        <a class="brand" href="/" aria-label={`${site.name} — home`}>Sascha Lewandowski</a>
+        <a class="brand" href={home} aria-label={`${site.name} — home`}>Sascha Lewandowski</a>
         <p class="footer__tagline">
-          Cloud architecture, sovereignty, and evidence from Au ZH, Switzerland. An independent practice
-          for the next cloud operating model.
+          {de
+            ? 'Cloud-Architektur, Souveränität und Evidenz aus Au ZH, Schweiz. Eine technische Praxis für das nächste Cloud-Betriebsmodell.'
+            : 'Cloud architecture, sovereignty, and evidence from Au ZH, Switzerland. A technical practice for the next cloud operating model.'}
         </p>
       </div>
 
       <div>
-        <p class="footer__label">Explore</p>
+        <p class="footer__label">{labels.explore}</p>
         <div class="footer__links">
-          <a href="/vision/">Vision</a>
-          <a href="/writing/">Writing</a>
-          <a href="/work/">Evidence</a>
-          <a href="/about/">About</a>
-          <a href="/contact/">Contact</a>
+          {de ? (
+            <>
+              <a href="/de/">Profil</a>
+              <a href="/de/lebenslauf/">Lebenslauf</a>
+              <a href="/de/kontakt/">Kontakt</a>
+              <a href="/vision/">Vision (EN)</a>
+              <a href="/writing/">Texte (EN)</a>
+              <a href="/speaking/">Vorträge (EN)</a>
+              <a href="/leadership/">Führung (EN)</a>
+              <a href="/work/">Arbeit (EN)</a>
+              <a href="/about/">Über mich (EN)</a>
+            </>
+          ) : (
+            <>
+              <a href="/vision/">Vision</a>
+              <a href="/writing/">Writing</a>
+              <a href="/speaking/">Speaking</a>
+              <a href="/leadership/">Leadership</a>
+              <a href="/work/">Evidence</a>
+              <a href="/about/">About</a>
+              <a href="/cv/">CV</a>
+              <a href="/contact/">Contact</a>
+            </>
+          )}
         </div>
       </div>
 
       <div>
-        <p class="footer__label">Elsewhere</p>
+        <p class="footer__label">{labels.elsewhere}</p>
         <div class="footer__links">
           <a href={socials.LinkedIn} rel="me">LinkedIn</a>
           <a href={socials.GitHub} rel="me">GitHub</a>
           <a href={socials.GitLab} rel="me">GitLab</a>
           <a href={socials.Xing} rel="me">Xing</a>
+          <a href="https://wombat-gov.dev/" rel="noopener">WOMBAT</a>
+          <a href={switchHref} hreflang={de ? 'en' : 'de'} lang={de ? 'en' : 'de'}>
+            {de ? 'English' : 'Deutsch'}
+          </a>
         </div>
       </div>
 
       <div>
-        <p class="footer__label">Contact</p>
+        <p class="footer__label">{labels.contact}</p>
         <div class="footer__links">
           <a href={`mailto:${site.email}`}>{site.email}</a>
-          <a href="/contact/">Start a conversation</a>
+          <a href={de ? '/de/kontakt/' : '/contact/'}>{labels.cta}</a>
         </div>
       </div>
     </div>

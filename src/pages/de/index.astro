@@ -1,0 +1,231 @@
+---
+import Base from '../../layouts/Base.astro';
+import { profile } from '../../data/profile';
+import { site } from '../../data/site';
+import { work } from '../../data/work';
+
+const roleDe: Record<string, string> = {
+  dresen: 'Systemadministrator',
+  reuter: 'Systemadministrator',
+  flowfact: 'Linux-Administrator, Cloud-Engineer',
+  sms: 'Senior Cloud Engineer',
+  lgt: 'Associate Director | Cloud Architect',
+};
+
+const outcomes = [
+  ['10 AWS-Accounts', 'auf einer Basis in unter drei Monaten bei FLOWFACT.'],
+  ['Bis zu 75 % Einsparung', 'in ausgewählten Kostenfeldern bei SMS digital, voller Monat vor/nach.'],
+  ['Auditfähige Azure-Plattform', 'bei LGT, mit expliziten Kontrollen und Übergabe.'],
+  ['WOMBAT', 'Open-Source-Framework, Apache 2.0, Gründer und Maintainer.'],
+];
+
+const caseDe: Record<string, { title: string; text: string }> = {
+  'aws-landing-zone': {
+    title: 'AWS-Landing-Zone',
+    text: 'Zehn AWS-Accounts auf einer codierten Basis, in unter drei Monaten.',
+  },
+  'hybrid-cloud': {
+    title: 'Hybrider AWS-Azure-Pfad',
+    text: 'Ein getesteter, dokumentierter Pfad zwischen AWS und Azure.',
+  },
+  'azure-platform': {
+    title: 'Regulierte Azure-Plattform',
+    text: 'Eine Azure-Plattform für ein reguliertes Finanzumfeld, gebaut für Audit und Übergabe.',
+  },
+};
+---
+
+<Base
+  lang="de"
+  title="Sascha Lewandowski — Cloud-Architekt und technischer Lead"
+  description="Cloud-Architekt und technischer Lead mit 12+ Jahren Infrastruktur, spezialisiert auf regulierte Plattformen in AWS, Azure und hybriden Umgebungen."
+  headerOverlay
+  themeColor="#cfe3f7"
+>
+  <section class="page-head page-head--ink">
+    <div class="container">
+      <div class="page-head__label">
+        <span>Profil</span>
+        <span>Cloud-Architekt · Zürich</span>
+      </div>
+      <h1 class="page-head__title">Die Cloud<br />beweisbar machen.</h1>
+      <p class="page-head__lead">
+        Ich entwerfe und betreibe Cloud-Plattformen für regulierte Unternehmen – auf AWS, Azure und
+        hybrid. Nach zwölf Jahren Infrastruktur leite ich fachlich ein Team von vier auf einer
+        Azure-Plattform im Finanzbereich.
+      </p>
+      <div class="page-head__actions">
+        <a class="btn" href={profile.links.cvPdfDe} download>Lebenslauf (PDF) <span aria-hidden="true">↓</span></a>
+        <a class="link-arrow" href="/de/lebenslauf/">Lebenslauf als Seite <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section">
+    <div class="container">
+      <dl class="cv-facts">
+        <div><dt>12+</dt><dd>Jahre Infrastruktur</dd></div>
+        <div><dt>9+</dt><dd>Jahre Public Cloud</dd></div>
+        <div><dt>8</dt><dd>Jahre technische Leitung</dd></div>
+        <div><dt>4</dt><dd>Konferenzvorträge</dd></div>
+      </dl>
+      <ul class="cv-skills" aria-label="Kernkompetenzen">
+        <li>AWS</li>
+        <li>Azure</li>
+        <li>Hybrid Cloud</li>
+        <li>Landing Zones</li>
+        <li>Sicherheitsarchitektur</li>
+        <li>Terraform</li>
+        <li>CI/CD</li>
+        <li>Automatisierung</li>
+        <li>Technische Leitung</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--mist">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Profil</h2>
+        <p>Die Kurzfassung.</p>
+      </div>
+      <div class="cv-main">
+        <p class="cv-profile-lead">
+          Ich baue und betreibe Cloud-Plattformen für regulierte Unternehmen – und die Evidenz, die
+          beweist, dass sie funktionieren.
+        </p>
+        <p>
+          Ich bin Cloud-Architekt in Au ZH am Zürichsee. Seit zwölf Jahren baue und betreibe ich
+          Infrastruktur auf Linux, AWS, Azure und hybriden Umgebungen, zuletzt eine Azure-Plattform für
+          ein reguliertes Finanzunternehmen. Ich arbeite als technischer Lead für ein Team von vier und
+          habe WOMBAT gegründet, ein Open-Source-Framework zur Prüfung von Cloud-Architekturen gegen
+          Compliance-Anforderungen.
+        </p>
+        <p>
+          Meine Arbeit liegt dort, wo Architektur, Sicherheit und Automatisierung zusammentreffen:
+          Landing Zones, die ein Audit überstehen, Migrationen, die keine zweite Umgebung schaffen, und
+          Systeme, die ein anderer Ingenieur übernehmen kann. Ich achte auf Entscheidungen, die
+          nachvollziehbar bleiben, Kriterien, die einen Anbieterwechsel überstehen, und Evidenz, die
+          überprüfbar ist.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Führung</h2>
+        <p>Technische Leitung, keine disziplinarische Verantwortung.</p>
+      </div>
+      <div class="cv-main">
+        <p>
+          Ich arbeite seit etwa acht Jahren als technischer Lead. Bei SMS digital und bei LGT Capital
+          Partners leitete ich die technische Arbeit eines Teams von vier. Über meine Laufbahn habe ich
+          vier bis fünf Nachwuchsingenieure entwickelt.
+        </p>
+        <div class="leadership-practices">
+          <article class="leadership-practice">
+            <span class="leadership-practice__number">01</span>
+            <div>
+              <h3>Entscheidungsprotokolle</h3>
+              <p>Jede Architekturentscheidung, die eine Grenze oder eine Kontrolle verändert, bekommt ein kurzes Protokoll im Repository – mit dem Team geschrieben, damit der nächste Ingenieur nachvollziehen kann, warum.</p>
+            </div>
+          </article>
+          <article class="leadership-practice">
+            <span class="leadership-practice__number">02</span>
+            <div>
+              <h3>Kontrollen in der Pipeline</h3>
+              <p>Sicherheits- und Compliance-Kontrollen laufen in der Pipeline gegen den echten Code und die echte Konfiguration. Jede Ausnahme hat einen Owner und ein Review-Datum.</p>
+            </div>
+          </article>
+          <article class="leadership-practice">
+            <span class="leadership-practice__number">03</span>
+            <div>
+              <h3>Ownership und Runbooks</h3>
+              <p>Jede Ingenieurin und jeder Ingenieur verantwortet einen Plattformbereich und stellt seine Entscheidungen vor. Jede operative Änderung hinterlässt ein Runbook und einen benannten Operator, der nicht der Autor ist.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--mist">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Ergebnisse</h2>
+        <p>Evidenz in einer Ansicht.</p>
+      </div>
+      <div class="cv-main">
+        <ul class="cv-outcomes">
+          {outcomes.map(([title, text]) => (
+            <li>
+              <strong>{title}</strong>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Werdegang</h2>
+        <p>Die Stationen.</p>
+      </div>
+      <div class="cv-main">
+        <ol class="cv-career">
+          {[...profile.roles].reverse().map((role) => (
+            <li>
+              <span>{role.from}{role.to ? ` — ${role.to}` : ''}</span>
+              <strong>{role.company}</strong>
+              <em>{roleDe[role.logoKey] ?? role.role}</em>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--mist">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Arbeit</h2>
+        <p>Die Fallstudien sind auf Englisch.</p>
+      </div>
+      <div class="cv-main">
+        <div class="leadership-examples">
+          {work.map((study) => {
+            const item = caseDe[study.slug];
+            return (
+              <a class="leadership-example" href={`/work/${study.slug}/`}>
+                <span>{study.employer}</span>
+                <h3>{item?.title ?? study.title}</h3>
+                <p>{item?.text ?? study.summary}</p>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="speaking-section speaking-section--mist" id="kontakt">
+    <div class="container speaking-cta">
+      <p class="speaking-label">Kontakt</p>
+      <h2>Sprechen wir über die Plattform, die alle fürchten.</h2>
+      <p>
+        Für eine Rolle, eine Architekturfrage oder eine Zusammenarbeit senden Sie mir eine kurze
+        Nachricht. Ich antworte innerhalb von zwei Werktagen.
+      </p>
+      <div class="speaking-actions">
+        <a class="btn" href={`mailto:${site.email}`}>E-Mail senden <span aria-hidden="true">→</span></a>
+        <a class="link-arrow" href={profile.links.linkedin} rel="me">LinkedIn <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="link-arrow" href="/de/lebenslauf/">Lebenslauf (HTML) <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</Base>

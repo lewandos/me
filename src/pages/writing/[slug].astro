@@ -29,6 +29,7 @@ const hasBodyImages = /<img|!\[/.test(post.body ?? '');
   title={`${post.data.title} — Sascha Lewandowski`}
   description={post.data.description}
   type="article"
+  publishedTime={post.data.date.toISOString()}
   lang={post.data.lang}
 >
   <article class="article-page">

@@ -1,0 +1,286 @@
+---
+import Base from '../layouts/Base.astro';
+import Flag from '../components/Flag.astro';
+import { profile } from '../data/profile';
+import { site } from '../data/site';
+import { vision } from '../data/vision';
+
+const pdf = profile.links.cvPdf;
+---
+
+<Base
+  bodyClass="cv-page"
+  alternatePath="/de/lebenslauf/"
+  title="CV | Sascha Lewandowski"
+  description="Full CV of Sascha Lewandowski, cloud architect and technical lead in Au ZH, Switzerland. Experience, credentials, languages, speaking and selected projects."
+  themeColor="#f4f7fa"
+>
+  <section class="cv-hero">
+    <div class="container">
+      <p class="label">Curriculum vitae</p>
+      <h1 class="cv-hero__title">{profile.name}</h1>
+      <p class="cv-hero__role">{profile.currentTitle} · {profile.location}</p>
+      <p class="cv-hero__contact">
+        <a href={`mailto:${profile.links.email}`}>{profile.links.email}</a>
+        <a href={profile.links.linkedin} rel="me">LinkedIn</a>
+        <a href={profile.links.github} rel="me">GitHub</a>
+        <a href={profile.links.gitlab} rel="me">GitLab</a>
+        <a href={profile.links.xing} rel="me">Xing</a>
+      </p>
+      <dl class="cv-facts">
+        <div><dt>12+</dt><dd>years infrastructure</dd></div>
+        <div><dt>9+</dt><dd>years public cloud</dd></div>
+        <div><dt>8</dt><dd>years technical lead</dd></div>
+        <div><dt>4</dt><dd>conference talks</dd></div>
+      </dl>
+      <ul class="cv-skills" aria-label="Core skills">
+        <li>AWS</li>
+        <li>Azure</li>
+        <li>Hybrid cloud</li>
+        <li>Landing zones</li>
+        <li>Security architecture</li>
+        <li>Terraform</li>
+        <li>CI/CD</li>
+        <li>Automation</li>
+        <li>Technical leadership</li>
+      </ul>
+      <div class="cv-hero__actions">
+        <a class="btn" href={pdf} download>Download PDF <span aria-hidden="true">↓</span></a>
+        <a class="link-arrow" href="/downloads/sascha-lewandowski-introduction.pdf" download>Download introduction PDF <span class="arrow" aria-hidden="true">↓</span></a>
+        <a class="btn btn--outline" href={pdf} target="_blank" rel="noopener">Print this CV</a>
+        <a class="link-arrow" href="/about/">About page <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--profile cv-section--mist">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Profile</h2>
+        <p>The short version.</p>
+      </div>
+      <div class="cv-main">
+        <p class="cv-profile-lead">{vision.person.lead}</p>
+        {vision.person.paragraphs.slice(1).map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--leadership">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Leadership</h2>
+        <p>Technical lead, not line management.</p>
+      </div>
+      <div class="cv-main">
+        <p>{vision.leadership}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--outcomes">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Selected outcomes</h2>
+        <p>Proof in one screen.</p>
+      </div>
+      <ul class="cv-outcomes">
+        <li><strong>10 AWS accounts</strong> on one baseline in under three months at FLOWFACT.</li>
+        <li><strong>Up to 75% savings</strong> in selected cost fields at SMS digital, full month before vs after.</li>
+        <li><strong>Audit-ready Azure platform</strong> at LGT, with explicit controls and handover.</li>
+        <li><strong>WOMBAT</strong> open-source framework, Apache 2.0, founder and maintainer.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--career">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Career</h2>
+        <p>At a glance.</p>
+      </div>
+      <div class="cv-main">
+        <ol class="cv-career">
+          {[...profile.roles].reverse().map((role) => (
+            <li>
+              <span>{role.from}{role.to ? ` — ${role.to}` : ''}</span>
+              <strong>{role.company}</strong>
+              <em>{role.role}</em>
+            </li>
+          ))}
+        </ol>
+        <p class="cv-career__languages">
+          <span>Languages</span> German (native) · English (professional, LCCI certified)
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--experience">
+    <div class="container cv-grid">
+      <p class="cv-print-running">Sascha Lewandowski · Curriculum vitae</p>
+      <div class="cv-side">
+        <h2>Experience</h2>
+        <p>Twelve years across infrastructure, public cloud, hybrid estates and security.</p>
+      </div>
+      <div class="cv-entries">
+        {profile.roles.map((role) => (
+          <article class="cv-entry">
+            <div class="cv-entry__dates">{role.from}{role.to ? ` — ${role.to}` : ''}</div>
+            <div>
+              <p class="cv-entry__company">
+                <Flag code={role.country} name={role.countryName} />
+                <a href={role.companyUrl} rel="noopener">{role.company}</a>
+              </p>
+              <p class="cv-entry__company-about">
+                {role.companyDescription}
+                <span class="cv-entry__company-url">
+                  ({role.companyUrl.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '')})
+                </span>
+              </p>
+              <h3 class="cv-entry__role">{role.role}</h3>
+              <p class="cv-entry__detail">{role.detail}</p>
+              {role.scope && <p class="cv-entry__scope"><span>Scope</span> {role.scope}</p>}
+              <ul class="cv-entry__highlights">
+                {role.highlights.map((item) => <li>{item}</li>)}
+              </ul>
+              <div class="cv-entry__stack">
+                {role.stack.map((item) => <span class="tag">{item}</span>)}
+              </div>
+              {role.caseSlug && (
+                <p class="cv-entry__link">
+                  <a href={`/work/${role.caseSlug}/`}>Case study →</a>
+                </p>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--credentials cv-section--mist">
+    <div class="container cv-grid">
+      <p class="cv-print-running">Sascha Lewandowski · Curriculum vitae</p>
+      <div class="cv-side">
+        <h2>Credentials</h2>
+        <p>Certifications, the award and languages.</p>
+      </div>
+      <div class="cv-main">
+        <div class="cv-cols">
+          <ul class="cv-list">
+            {profile.credentials.map((credential) => (
+              <li>
+                <strong><Flag code={credential.country} name={credential.countryName} /> {credential.title}</strong>
+                <span>{credential.detail}</span>
+                <span class="cv-list__meta">{credential.issuer}{credential.date ? ` · ${credential.date}` : ''}</span>
+              </li>
+            ))}
+            <li>
+              <strong><Flag code={profile.awards[0].country} name={profile.awards[0].countryName} /> {profile.awards[0].title}</strong>
+              <span>{profile.awards[0].detail}</span>
+              <span class="cv-list__meta">{profile.awards[0].issuer}</span>
+            </li>
+          </ul>
+          <ul class="cv-list">
+            {profile.languages.map((language) => (
+              <li>
+                <strong>{language.name}</strong>
+                <span>{language.level}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--speaking">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Speaking</h2>
+        <p>Conference talks and writing.</p>
+      </div>
+      <div class="cv-cols">
+        <ul class="cv-list">
+          {site.conferences.map((event) => (
+            <li>
+              <strong>
+                {event.url ? <a class="link-underline" href={event.url} rel="noopener">{event.name}</a> : event.name}
+              </strong>
+              <span>{event.displayDate} · {event.location}</span>
+              {event.status === 'upcoming' && <span class="cv-list__meta">Upcoming</span>}
+            </li>
+          ))}
+        </ul>
+        <ul class="cv-list">
+          {site.articles.map((article) => (
+            <li>
+              <strong><a class="link-underline" href={article.url} rel="noopener">{article.title}</a></strong>
+              <span>{article.outlet}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--recommendations">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Recommendations</h2>
+        <p>From LinkedIn.</p>
+      </div>
+      <div class="cv-main">
+        <div class="recommendations">
+          {site.recommendations.map((recommendation) => (
+            <blockquote class="recommendation">
+              <p>“{recommendation.quote}”</p>
+              <footer>
+                <strong>{recommendation.name}</strong>
+                <span>{recommendation.role} · {recommendation.relation} · {recommendation.date}</span>
+              </footer>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--projects cv-section--mist">
+    <div class="container cv-grid">
+      <p class="cv-print-running">Sascha Lewandowski · Curriculum vitae</p>
+      <div class="cv-side">
+        <h2>Selected projects</h2>
+        <p>Platforms and migrations.</p>
+      </div>
+      <ul class="cv-list">
+        {site.professionalProjects.map((project) => (
+          <li>
+            <strong>{project.title}</strong>
+            <span>{project.detail}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="cv-section cv-section--personal">
+    <div class="container cv-grid">
+      <div class="cv-side">
+        <h2>Personal projects</h2>
+        <p>Built outside the day job.</p>
+      </div>
+      <ul class="cv-list">
+        {site.personalProjects.map((project) => (
+          <li>
+            <strong>{project.title}</strong>
+            <span>{project.detail}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+

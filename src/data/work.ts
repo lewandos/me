@@ -1,12 +1,21 @@
 export type WorkStudy = {
   slug: string;
   title: string;
+  metaTitle: string;
+  metaDescription: string;
   subtitle: string;
   category: string;
   year: string;
   role: string;
   stack: string[];
   summary: string;
+  short: string;
+  employer: string;
+  scope: string;
+  team?: string;
+  context?: string;
+  note?: string;
+  resultNote?: string;
   result: string;
   image: string;
   imageAlt: string;
@@ -24,14 +33,22 @@ export const work: WorkStudy[] = [
   {
     slug: 'aws-landing-zone',
     title: 'Ten accounts, one baseline',
+    metaTitle: 'Multi-account AWS landing zone, FLOWFACT',
+    metaDescription: 'Ten AWS accounts on one baseline in under three months.',
     subtitle:
       'A repeatable, secure AWS baseline for a SaaS platform that had been growing one account at a time.',
     category: 'Cloud architecture',
     year: '2017 — 2019',
-    role: 'Cloud engineer, FLOWFACT',
+    role: 'Cloud engineer',
+    employer: 'FLOWFACT',
     stack: ['AWS', 'CloudFormation', 'IAM', 'Transit Gateway'],
     summary:
       'A multi-account AWS landing zone built so the next product team could move without inventing its own security model.',
+    short:
+      'FLOWFACT’s AWS accounts had grown one decision at a time. I built a multi-account setup with one coded baseline, so a new team could start with security, networking and logging already in place. It took under three months for ten accounts.',
+    scope:
+      'Multi-account AWS landing zone: identity, networking, logging and guardrails in one coded baseline.',
+    note: 'Employed at FLOWFACT since 2016. The cloud role and this case study cover 2017–2019.',
     result: '10 accounts · 1 baseline · under 3 months',
     image: '/images/place/au-from-felsenegg.webp',
     imageAlt: 'Lake Zurich and the Au peninsula seen from the Felsenegg ridge',
@@ -63,14 +80,24 @@ export const work: WorkStudy[] = [
   {
     slug: 'hybrid-cloud',
     title: 'Hybrid without the hand-waving',
+    metaTitle: 'Hybrid AWS and Azure network path, SMS digital',
+    metaDescription: 'A tested, documented path between AWS and Azure.',
     subtitle:
       'Approved connectivity between providers, tested and documented, so each workload could use the cloud that fit it.',
     category: 'Hybrid & network',
     year: '2019 — 2023',
-    role: 'Senior cloud engineer, SMS digital',
+    role: 'Senior cloud engineer',
+    employer: 'SMS digital',
     stack: ['AWS', 'Azure', 'Transit Gateway', 'Terraform', 'CI/CD'],
     summary:
       'A tested and documented hybrid path between cloud providers and the estate, with security approved rather than assumed.',
+    short:
+      'The group ran workloads on several cloud providers, and the network between them needed formal approval. I designed and tested the connection between AWS and Azure with the network team, documented it, and automated the repeatable parts.',
+    scope:
+      'AWS and Azure hybrid connectivity with one tested path via Transit Gateway, security architecture, Terraform and CI/CD.',
+    team: 'Technical lead, team of four',
+    resultNote:
+      'Measured as the full monthly spend in the affected cost fields before the change, compared with the full month after the change.',
     result: '75% cost savings · 1 tested path',
     image: '/images/place/au-lake.webp',
     imageAlt: 'The village of Au on the shore of Lake Zurich',
@@ -108,14 +135,24 @@ export const work: WorkStudy[] = [
   {
     slug: 'azure-platform',
     title: 'A regulated Azure estate',
+    metaTitle: 'Regulated Azure platform, LGT Capital Partners',
+    metaDescription: 'An Azure platform for a regulated financial environment, built for audit and handover.',
     subtitle:
       'An Azure platform for a financial firm, designed to be audited, operated, and handed over.',
     category: 'Regulated platform',
     year: '2023 — present',
-    role: 'Cloud architect, LGT Capital Partners',
+    role: 'Associate Director | Cloud Architect',
+    employer: 'LGT Capital Partners',
     stack: ['Azure', 'Infrastructure as code', 'CI/CD', 'Security'],
     summary:
       'Azure architecture and platform management in a regulated environment, with controls and automation built for handover.',
+    short:
+      'LGT needed an Azure platform that auditors could review and other teams could run without me. I designed the platform boundaries, the security controls and the automation.',
+    scope:
+      'Azure landing-zone patterns, platform security controls and automation for the application teams on the platform.',
+    team: 'Technical lead, team of four',
+    context: 'Regulated financial environment',
+    note: 'Details are limited to what my employer allows me to share.',
     result: 'Audit-ready · built for handover',
     image: '/media/fog-loop-poster.jpg',
     imageAlt: 'Morning fog drifting over a lake',

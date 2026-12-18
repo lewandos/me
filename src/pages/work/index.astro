@@ -7,8 +7,8 @@ import { site } from '../../data/site';
 ---
 
 <Base
-  title="Evidence — Sascha Lewandowski"
-  description="Selected cloud architecture work by Sascha Lewandowski: three platform case studies, an open-source framework, and field notes."
+  title="Evidence: case studies and open source | Sascha Lewandowski"
+  description="Three platform case studies and the open-source WOMBAT framework, with role, employer and period for each."
 >
   <section class="page-head">
     <div class="container">
@@ -31,8 +31,9 @@ import { site } from '../../data/site';
       {work.map((study) => (
         <a class="evidence-entry reveal" href={`/work/${study.slug}/`}>
           <div class="evidence-entry__meta">
-            <strong>{study.category}</strong>
-            {study.year} · {study.role}
+            <strong>{study.employer}</strong>
+            {study.category} · {study.year}<br />
+            {study.role}
             <img
               class="evidence-entry__thumb"
               src={study.image}
@@ -46,6 +47,7 @@ import { site } from '../../data/site';
             <h2 class="evidence-entry__title">{study.title}</h2>
             <p class="evidence-entry__text">{study.summary}</p>
             {study.result && <p class="evidence-entry__result">{study.result}</p>}
+            {study.resultNote && <p class="evidence-entry__result-note">{study.resultNote}</p>}
             <div class="evidence-entry__tags">
               {study.stack.map((item) => <span class="tag">{item}</span>)}
             </div>
@@ -53,10 +55,10 @@ import { site } from '../../data/site';
         </a>
       ))}
 
-      <a class="evidence-entry reveal" href="/wombat/">
+      <div class="evidence-entry reveal">
         <div class="evidence-entry__meta">
-          <strong>Founder project</strong>
-          Open framework · WOMBAT
+          <strong>Founder and maintainer</strong>
+          Open framework · Apache 2.0
           <img
             class="evidence-entry__thumb"
             src={wombat.images.dashboard}
@@ -67,7 +69,9 @@ import { site } from '../../data/site';
           />
         </div>
         <div>
-          <h2 class="evidence-entry__title">WOMBAT</h2>
+          <h2 class="evidence-entry__title">
+            <a href="https://wombat-gov.dev/" rel="noopener">WOMBAT</a>
+          </h2>
           <p class="evidence-entry__text">
             Sovereign, secure, audit-ready cloud by design. 8 pillars, 100+ controls, a static CLI, and
             hash-verified evidence. Formerly WAF++.
@@ -78,8 +82,13 @@ import { site } from '../../data/site';
             <span class="tag">Sovereign</span>
             <span class="tag">Agentic</span>
           </div>
+          <p class="evidence-entry__links">
+            <a class="xp__link" href="https://wombat-gov.dev/" rel="noopener">Project site →</a>
+            <a class="xp__link" href="https://github.com/waf2p/wafpass-core" rel="noopener">Repository →</a>
+            <a class="xp__link" href="/wombat/">Dossier →</a>
+          </p>
         </div>
-      </a>
+      </div>
       <a class="evidence-entry reveal" href="/writing/">
         <div class="evidence-entry__meta">
           <strong>Field notes</strong>

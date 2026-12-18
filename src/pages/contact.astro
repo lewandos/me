@@ -7,28 +7,26 @@ const socials = Object.fromEntries(site.socials.map((s) => [s.label, s.url]));
 ---
 
 <Base
-  title="Contact — Sascha Lewandowski"
-  description="Start a conversation about cloud architecture, sovereign platforms, or a system that needs to be provable."
+  title="Contact"
+  description="Get in touch about a role, an architecture question or a collaboration."
+  alternatePath="/de/kontakt/"
 >
   <section class="contact-page">
     <div class="container contact-grid">
       <div>
         <p class="label">Contact · 2026</p>
-        <h1 class="contact-title">Test the argument.</h1>
+        <h1 class="contact-title">Get in touch.</h1>
         <p class="contact-copy">
-          {vision.invitation.copy} I answer within two working days.
+          For a role, an architecture question or a collaboration, send me a short note. I reply within
+          two working days.
         </p>
         <p class="contact-copy">
-          If you want the longer version first, read <a class="link-underline" href="/vision/">the thesis</a>{' '}
-          or look at <a class="link-underline" href="/work/">the evidence</a>.
+          {vision.invitation.copy}
         </p>
-        <div class="about-head__actions" style="margin-top: 26px">
-          <a class="link-arrow" href="/vision/">Read the thesis <span class="arrow" aria-hidden="true">→</span></a>
-        </div>
       </div>
 
       <div class="contact-card">
-        <p class="contact-card__label">Start a conversation</p>
+        <p class="contact-card__label">Direct contact</p>
         <a class="contact-card__email" href={`mailto:${site.email}`}>{site.email}</a>
         <div class="contact-links">
           <a href={socials.LinkedIn} rel="me">LinkedIn</a>
@@ -37,8 +35,7 @@ const socials = Object.fromEntries(site.socials.map((s) => [s.label, s.url]));
           <a href={socials.Xing} rel="me">Xing</a>
         </div>
         <p class="contact-note">
-          Based in Au ZH, Switzerland. For a call, send a line and a time that suits you. I reply within two
-          working days.
+          Based in Au ZH, Switzerland. For a call, send a line and a time that suits you.
         </p>
         <a class="btn" href={`mailto:${site.email}?subject=Hello%20from%20The%20Provable%20Cloud`}>Send an email <span aria-hidden="true">→</span></a>
         <button class="btn btn--outline" type="button" data-copy-email={site.email}>Copy email</button>

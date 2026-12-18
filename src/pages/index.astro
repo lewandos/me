@@ -24,13 +24,19 @@ const evidenceRows: { href: string; meta: string; title: string; text: string; r
 
 const heroStats = [
   { value: '12+', label: 'years in infrastructure' },
-  { value: '8+', label: 'years in public cloud' },
-  { value: '75%', label: 'cost savings' },
+  { value: '9+', label: 'years in public cloud' },
+  { value: '75%', label: 'cost savings', href: '/work/hybrid-cloud/', footnote: true },
   { value: '3×', label: 'Cloud Native speaker' },
 ];
 ---
 
-<Base headerOverlay themeColor="#cfe3f7" bodyClass="home">
+<Base
+  title="Sascha Lewandowski, Cloud Architect, Zurich"
+  description="Cloud architect and technical lead with 12+ years in infrastructure, working on regulated platforms in AWS, Azure and hybrid."
+  headerOverlay
+  themeColor="#cfe3f7"
+  bodyClass="home"
+>
   <section class="cover">
     <div class="cover__clouds" aria-hidden="true">
       <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
@@ -70,12 +76,28 @@ const heroStats = [
         <p class="cover__sub">{vision.subtitle}</p>
         <dl class="cover__stats" aria-label="At a glance">
           {heroStats.map((stat) => (
-            <div>
-              <dt>{stat.value}</dt>
-              <dd>{stat.label}</dd>
+            <div class:list={['cover__stat', stat.href && 'cover__stat--linked']}>
+              <dt>{stat.value}{stat.footnote && <sup>†</sup>}</dt>
+              <dd>
+                {stat.href ? (
+                  <a
+                    class="cover__stat-link"
+                    href={stat.href}
+                    aria-label={`${stat.value} ${stat.label}, see the hybrid cloud case study`}
+                  >
+                    {stat.label}
+                  </a>
+                ) : (
+                  stat.label
+                )}
+              </dd>
             </div>
           ))}
         </dl>
+        <p class="cover__stats-note">
+          <sup>†</sup> Full month before vs full month after, selected cost fields at SMS digital.
+          <a href="/work/hybrid-cloud/">See the case study</a>.
+        </p>
         <div class="cover__actions">
           <a class="btn" href="#evidence">See the evidence <span aria-hidden="true">→</span></a>
           <a class="btn btn--outline" href="/downloads/sascha-lewandowski-cv.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
@@ -88,7 +110,7 @@ const heroStats = [
             <img class="proof__portrait" src="/images/portrait/sascha.webp" alt="Sascha Lewandowski" width="1000" height="563" />
             <div>
               <p class="proof__name">Sascha Lewandowski</p>
-              <p class="proof__role">Cloud architect · founder</p>
+              <p class="proof__role">Cloud architect · technical lead</p>
             </div>
           </div>
           <span class="proof__badge">method</span>
@@ -127,7 +149,7 @@ const heroStats = [
     </div>
 
     <div class="cover__foot">
-      <span>Independent cloud architect · Au ZH</span>
+      <span>Cloud architect and technical lead · Zurich area</span>
       <span>Scroll ↓</span>
     </div>
   </section>
@@ -136,7 +158,7 @@ const heroStats = [
     <div class="container career-strip__inner">
       <div class="career-strip__head">
         <p class="career-strip__label">Experience</p>
-        <a class="career-strip__link" href="/about/">Full CV →</a>
+        <a class="career-strip__link" href="/about/">Full experience →</a>
       </div>
       <div class="career-strip__steps">
         {site.experience.map((role) => {
@@ -236,6 +258,15 @@ const heroStats = [
               <h2>{principle.title}</h2>
               <p class="principle__lead">{principle.lead}</p>
               <p class="principle__practice">{principle.practice}</p>
+              <p class="principle__example">
+                {principle.example}{' '}
+                <a
+                  href={principle.exampleHref}
+                  rel={principle.exampleHref.startsWith('http') ? 'noopener' : undefined}
+                >
+                  {principle.exampleLabel} →
+                </a>
+              </p>
               <p class="principle__change">{principle.change}</p>
             </article>
           ))}
@@ -275,15 +306,16 @@ const heroStats = [
         <aside class="evidence__aside reveal">
           <div class="evidence-note">
             <p class="evidence-note__label">Recognition</p>
-            <p class="evidence-note__quote">Cloud Native Rockstar award</p>
+            <p class="evidence-note__quote"><a href="https://www.cloudnativeconference.de/" rel="noopener">Cloud Native Rockstar award</a></p>
             <p class="evidence-note__meta">Cloud Native Conference</p>
             <ul class="evidence-note__list">
-              <li>For the hybrid platform · 75% cost savings</li>
-              <li>Speaker · Cloud Native Conference, 3×</li>
-              <li>Speaker · two conferences in 2026</li>
+              <li><a href="/work/hybrid-cloud/">For the hybrid platform at SMS digital</a></li>
+              <li><a href="https://www.cloudnativeconference.de/" rel="noopener">Speaker · Cloud Native Conference 2025, 2026</a></li>
+              <li>Speaker · Cloud Computing Conference (CCX) 2026, Heidelberg</li>
+              <li><a href="https://www.cloudnativeconference.de/" rel="noopener">Upcoming · Cloud Native Conference 2027 · 14–15 June, Cologne</a></li>
               <li>Gartner Cloud, Infrastructure Strategy Conference · <span class="nowrap">London, mid-June</span></li>
-              <li>Founder · open-source cloud framework</li>
-              <li>Author · SMS group techblog</li>
+              <li><a href="https://wombat-gov.dev/" rel="noopener">Founder · open-source cloud framework</a></li>
+              <li><a href="https://techblog.sms-group.com/" rel="noopener">Author · SMS group techblog</a></li>
             </ul>
           </div>
         </aside>
@@ -320,7 +352,7 @@ const heroStats = [
 
           <div class="person__links">
             <a class="link-arrow" href="/about/">The CV <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="link-arrow" href="/contact/">Start a conversation <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="link-arrow" href="/contact/">Get in touch <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -349,7 +381,7 @@ const heroStats = [
         <h2 class="invitation__title">{vision.invitation.title}</h2>
         <p class="invitation__copy">{vision.invitation.copy}</p>
         <div class="invitation__actions">
-          <a class="btn" href="/contact/">Start a conversation <span aria-hidden="true">→</span></a>
+          <a class="btn" href="/contact/">Get in touch <span aria-hidden="true">→</span></a>
           <a class="link-arrow" href={`mailto:${site.email}`}>or email {site.email}</a>
         </div>
       </div>
