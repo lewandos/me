@@ -1,4 +1,5 @@
 import { profile } from './profile';
+import { basePath } from '../utils/base';
 
 export const site = {
   name: profile.name,
@@ -10,7 +11,7 @@ export const site = {
   location: profile.location,
   address: '8804 Au ZH, Switzerland',
   email: 'sle-page@it-lew.de',
-  url: `${(import.meta.env.SITE ?? 'https://lewandos.me').replace(/\/$/, '')}${import.meta.env.BASE_URL ?? '/'}`.replace(/\/$/, ''),
+  url: `${(import.meta.env.SITE ?? 'https://lewandos.me').replace(/\/$/, '')}${basePath}`.replace(/\/$/, ''),
   title: 'The Provable Cloud — Sascha Lewandowski',
   description:
     'Cloud architecture for regulated enterprises: sovereignty, neutral criteria, verifiable evidence, and open governance. By Sascha Lewandowski, cloud architect and technical lead in Au ZH, Switzerland.',

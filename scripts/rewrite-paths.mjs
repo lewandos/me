@@ -4,7 +4,9 @@ import { join } from 'node:path';
 // GitHub Pages project sites live under /<repo>/. Astro's `base` covers its own
 // assets, but the site also uses hand-written root-relative URLs. This rewrites
 // those in the built HTML/CSS so the same build works at a subpath.
-const baseUrl = process.env.BASE_URL;
+// The env var is deliberately not called BASE_URL: Vite promotes that name into
+// import.meta.env.BASE_URL and it would shadow the real base path.
+const baseUrl = process.env.SITE_BASE_URL;
 const rawBase = baseUrl ? new URL(baseUrl).pathname : process.env.BASE_PATH || '/';
 const base =
   rawBase === '/' ? '/' : `/${rawBase.replace(/^\/+|\/+$/g, '')}/`;

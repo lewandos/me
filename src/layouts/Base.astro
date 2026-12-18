@@ -5,6 +5,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { site } from '../data/site';
 import { profile } from '../data/profile';
+import { basePath as base } from '../utils/base';
 
 interface Props {
   title?: string;
@@ -42,13 +43,12 @@ const siteOrigin = Astro.site ?? site.url;
 const canonical = new URL(Astro.url.pathname, siteOrigin).href;
 const absoluteImage = (source: string) => {
   if (/^https?:\/\//.test(source)) return source;
-  return new URL(`${import.meta.env.BASE_URL}${source.replace(/^\//, '')}`, siteOrigin).href;
+  return new URL(`${base}${source.replace(/^\//, '')}`, siteOrigin).href;
 };
 const ogImage = absoluteImage(image);
 const twitterImageUrl = absoluteImage(twitterImage);
 
 const path = Astro.url.pathname;
-const base = import.meta.env.BASE_URL;
 const isHome = path === base || path === '/' || path === `${base}de/` || path === '/de/';
 const germanHome = new URL(`${base}de/`, siteOrigin).href;
 const englishHome = new URL(base, siteOrigin).href;

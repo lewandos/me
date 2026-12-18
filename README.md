@@ -106,7 +106,7 @@ The repository includes `.github/workflows/deploy.yml`.
 3. Push to `main`, or run the workflow manually from the Actions tab.
 
 The workflow reads the Pages origin and base path from `actions/configure-pages`, then builds with
-`SITE_URL` and `BASE_URL`. A custom domain is always built for its root; a project site on
+`SITE_URL` and `SITE_BASE_URL`. A custom domain is always built for its root; a project site on
 `*.github.io` keeps its `/<repo>/` base. A project site is served at:
 
 `https://<owner>.github.io/<repo>/`
@@ -114,13 +114,18 @@ The workflow reads the Pages origin and base path from `actions/configure-pages`
 The same build also works for a user site (`<owner>.github.io`) or a custom domain, where the base
 path is `/`.
 
+The variable is deliberately **not** called `BASE_URL`: Vite promotes an environment variable of that
+name into `import.meta.env.BASE_URL`, where it shadows the real base path and corrupts absolute
+asset and Open Graph URLs (`https://example.comog.jpg`). `src/utils/base.ts` normalises the value
+anyway, so a stray `BASE_URL` cannot leak into metadata.
+
 `scripts/rewrite-paths.mjs` rewrites the hand-written root-relative links and assets after the Astro
 build, so the project-site subpath works without changing every page.
 
 To test a project-site build locally:
 
 ```sh
-SITE_URL=https://example.github.io BASE_URL=https://example.github.io/cv_sascha npm run build
+SITE_URL=https://example.github.io SITE_BASE_URL=https://example.github.io/cv_sascha npm run build
 ```
 
 The live GitHub Pages custom domain is **`lewandos.me`**; `www.lewandos.me` redirects to it. Set the

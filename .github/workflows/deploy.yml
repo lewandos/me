@@ -42,6 +42,9 @@ jobs:
         run: |
           # A custom domain is served at its root. Project sites on
           # *.github.io keep their /repo base path.
+          # The variable is called SITE_BASE_URL on purpose: a variable named
+          # BASE_URL would be read by Vite as import.meta.env.BASE_URL and
+          # shadow the real base path in the generated metadata.
           if [[ "$PAGES_ORIGIN" == *".github.io" ]]; then
             echo "base_url=$PAGES_BASE_URL" >> "$GITHUB_OUTPUT"
             echo "Using project base $PAGES_BASE_URL"
@@ -53,7 +56,7 @@ jobs:
       - name: Build
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
-          BASE_URL: ${{ steps.base.outputs.base_url }}
+          SITE_BASE_URL: ${{ steps.base.outputs.base_url }}
         run: npm run build
 
       - name: Disable Jekyll
